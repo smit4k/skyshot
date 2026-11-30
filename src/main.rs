@@ -1,32 +1,52 @@
 #![forbid(unsafe_code)]
 
+mod terminal;
+
 use std::{
     collections::BTreeMap,
     fs::{self, File},
-    io::{self, Read, Write},
+    io::{self, Read},
     path::{Path, PathBuf},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
 use reqwest::{Url, blocking::Client, redirect::Policy};
 use serde::Deserialize;
 use skyshot::{
-    ProfileInput, ProfileLayout, ProfileRenderOptions, RenderInput, RenderOptions, RenderResult,
-    Renderer, Theme, post_lookup, profile_url, trusted_media_url,
+    ProfileInput, ProfileLayout, ProfileRenderOptions, RenderError, RenderInput, RenderOptions,
+    RenderResult, Renderer, Theme, post_lookup, profile_url, trusted_media_url,
 };
 
 const MAX_JSON: usize = 2 * 1024 * 1024;
 const MAX_IMAGE: usize = 8 * 1024 * 1024;
 const ASSET_BUDGET: usize = 32 * 1024 * 1024;
+const POST_PNG: &str = "post.png";
+const PROFILE_PNG: &str = "profile.png";
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Parser)]
-#[command(version, about)]
+#[command(
+    version,
+    about = "Turn a public Bluesky post or profile into a PNG",
+    arg_required_else_help = true,
+    args_conflicts_with_subcommands = true,
+    subcommand_negates_reqs = true,
+    after_help = "Examples\n  skyshot https://bsky.app/profile/nasso.dev --theme dim\n  skyshot https://bsky.app/profile/bsky.app/post/3n2ozugncr22j -o post.png"
+)]
 struct Cli {
+    /// Public Bluesky post or profile URL.
+    #[arg(value_name = "URL", required = true)]
+    url: Option<String>,
+    /// Color theme for the image.
+    #[arg(long, value_enum, default_value_t = Mode::Light)]
+    theme: Mode,
+    /// Save to this file, or use '-' to write PNG bytes to stdout.
+    #[arg(short, long, value_name = "FILE")]
+    output: Option<PathBuf>,
     #[command(subcommand)]
-    command: Command,
+    command: Option<Command>,
 }
 
 #[derive(Subcommand)]
@@ -35,7 +55,7 @@ enum Command {
     Render {
         #[command(flatten)]
         common: RenderArgs,
-        #[arg(short, long, default_value = "post.png")]
+        #[arg(short, long, default_value = POST_PNG)]
         output: PathBuf,
         #[arg(long, default_value_t = 0)]
         ancestors: usize,
@@ -47,7 +67,7 @@ enum Command {
     RenderProfile {
         #[command(flatten)]
         common: RenderArgs,
-        #[arg(short, long, default_value = "profile.png")]
+        #[arg(short, long, default_value = PROFILE_PNG)]
         output: PathBuf,
         #[arg(long, default_value = "auto", value_parser = ["auto", "mobile", "desktop"])]
         layout: String,
@@ -115,8 +135,8 @@ impl RenderArgs {
 #[derive(Clone, Copy, ValueEnum)]
 enum Mode {
     Light,
-    Dark,
     Dim,
+    Dark,
 }
 impl From<Mode> for Theme {
     fn from(value: Mode) -> Self {
@@ -136,13 +156,73 @@ fn main() {
 }
 
 fn run() -> Result<()> {
-    match Cli::parse().command {
+    let cli = Cli::parse();
+    let direct = cli.command.is_none();
+    let explicit_output = cli.output.is_some();
+    let command = match cli.command {
+        Some(command) => command,
+        None => direct_command(cli.url.as_deref(), cli.theme, cli.output)?,
+    };
+    let (rendered, elapsed) = if direct {
+        terminal::generating(|| render(&command))?
+    } else {
+        render(&command)?
+    };
+    for warning in &rendered.warnings {
+        eprintln!("skyshot: {}", serde_json::to_string(warning)?);
+    }
+    let output = match &command {
+        Command::Render { output, .. } | Command::RenderProfile { output, .. } => output,
+    };
+    if direct {
+        terminal::present(&rendered.png, elapsed, output, explicit_output)
+    } else {
+        terminal::write_png(&rendered.png, output)
+    }
+}
+
+fn direct_command(url: Option<&str>, theme: Mode, output: Option<PathBuf>) -> Result<Command> {
+    let invalid_url = "pass a public Bluesky post or profile URL (see skyshot --help)";
+    let url = url
+        .filter(|url| url.starts_with("https://") || url.starts_with("at://"))
+        .ok_or(invalid_url)?;
+    let defaults = RenderOptions::default();
+    let common = RenderArgs {
+        input: url.to_owned(),
+        width: defaults.width,
+        scale: defaults.scale,
+        theme,
+        assets: None,
+        fonts: None,
+    };
+    if post_lookup(url).is_ok() {
+        Ok(Command::Render {
+            common,
+            output: output.unwrap_or_else(|| POST_PNG.into()),
+            ancestors: defaults.ancestors,
+            time_zone: None,
+        })
+    } else if profile_url(url).is_ok() {
+        Ok(Command::RenderProfile {
+            common,
+            output: output.unwrap_or_else(|| PROFILE_PNG.into()),
+            layout: "auto".into(),
+            context: None,
+        })
+    } else {
+        Err(invalid_url.into())
+    }
+}
+
+fn render(command: &Command) -> Result<(RenderResult, Duration)> {
+    match command {
         Command::Render {
             common,
-            output,
             ancestors,
             time_zone,
+            ..
         } => {
+            let ancestors = *ancestors;
             if ancestors > 3 {
                 return Err("width must be 280–1000, scale 1–3, and ancestors 0–3".into());
             }
@@ -166,13 +246,14 @@ fn run() -> Result<()> {
                 client.as_ref(),
                 1,
             )?;
-            write_result(common.renderer()?.render(&post, options, &images)?, &output)
+            let mut renderer = common.renderer()?;
+            timed_render(|| renderer.render(&post, options, &images))
         }
         Command::RenderProfile {
             common,
-            output,
             layout,
             context,
+            ..
         } => {
             let options = ProfileRenderOptions {
                 width: common.width,
@@ -204,9 +285,16 @@ fn run() -> Result<()> {
             let mut renderer = common.renderer()?;
             let urls = renderer.profile_asset_urls(&input, options)?;
             let images = collect_assets(urls, common.assets.as_deref(), client.as_ref(), 4)?;
-            write_result(renderer.render_profile(&input, options, &images)?, &output)
+            timed_render(|| renderer.render_profile(&input, options, &images))
         }
     }
+}
+
+fn timed_render(
+    render: impl FnOnce() -> std::result::Result<RenderResult, RenderError>,
+) -> Result<(RenderResult, Duration)> {
+    let started = Instant::now();
+    Ok((render()?, started.elapsed()))
 }
 
 fn parse_profile_input(
@@ -309,18 +397,6 @@ fn collect_assets(
     Ok(images)
 }
 
-fn write_result(rendered: RenderResult, output: &Path) -> Result<()> {
-    for warning in &rendered.warnings {
-        eprintln!("skyshot: {}", serde_json::to_string(warning)?);
-    }
-    if output.as_os_str() == "-" {
-        io::stdout().lock().write_all(&rendered.png)?;
-    } else {
-        fs::write(output, rendered.png)?;
-    }
-    Ok(())
-}
-
 fn local_time_zone() -> chrono_tz::Tz {
     std::env::var("TZ")
         .ok()
@@ -411,4 +487,33 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
         return Ok(br#"{"thread":{"$type":"app.bsky.feed.defs#notFoundPost"}}"#.to_vec());
     }
     Err(format!("Bluesky AppView returned HTTP {status}").into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn direct_urls_choose_the_renderer() {
+        let profile = "https://bsky.app/profile/nasso.dev?ref=/post/example";
+        let post = "https://bsky.app/profile/nasso.dev/post/example/";
+        let cli = Cli::try_parse_from(["skyshot", profile, "--theme", "dim"]).unwrap();
+        let command = direct_command(cli.url.as_deref(), cli.theme, None).unwrap();
+        assert!(
+            matches!(command, Command::RenderProfile { common, output, .. }
+            if matches!(common.theme, Mode::Dim) && output == Path::new(PROFILE_PNG))
+        );
+        assert!(
+            matches!(direct_command(Some(post), Mode::Dark, None).unwrap(),
+            Command::Render { output, .. } if output == Path::new(POST_PNG))
+        );
+        assert!(
+            direct_command(
+                Some("https://example.com/profile/nasso.dev"),
+                Mode::Light,
+                None
+            )
+            .is_err()
+        );
+    }
 }
