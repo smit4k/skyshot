@@ -202,28 +202,75 @@ fn direct_command(input: Option<&str>, theme: Mode, output: Option<PathBuf>) -> 
         assets: None,
         fonts: None,
     };
-    if remote && post_lookup(input).is_ok() {
+    if remote && let Ok(post) = post_lookup(input) {
         return Ok(Command::Render {
             common,
-            output: output.unwrap_or_else(|| POST_PNG.into()),
+            output: output.unwrap_or_else(|| png_path(post.actor(), Some(post.record_key()))),
             ancestors: defaults.ancestors,
             time_zone: None,
         });
     }
 
     let profile = input.strip_prefix('@').unwrap_or(input);
-    if (!remote && profile.contains(':')) || profile_url(profile).is_err() {
+    if !remote && profile.contains(':') {
         return Err(invalid_input.into());
     }
+    let request = profile_url(profile).map_err(|_| invalid_input)?;
     if !remote {
         common.input = format!("https://bsky.app/profile/{profile}");
     }
     Ok(Command::RenderProfile {
         common,
-        output: output.unwrap_or_else(|| PROFILE_PNG.into()),
+        output: output.unwrap_or_else(|| {
+            request
+                .query_pairs()
+                .next()
+                .map_or_else(|| PROFILE_PNG.into(), |(_, actor)| png_path(&actor, None))
+        }),
         layout: "auto".into(),
         context: None,
     })
+}
+
+fn png_path(actor: &str, record_key: Option<&str>) -> PathBuf {
+    // Leave room for the extension and a numeric collision suffix.
+    const MAX_STEM: usize = 220;
+    let filename_part = |value: &str, limit| {
+        value
+            .bytes()
+            .take(limit)
+            .map(|byte| {
+                if byte.is_ascii_alphanumeric() || b".-_".contains(&byte) {
+                    char::from(byte)
+                } else {
+                    '-'
+                }
+            })
+            .collect::<String>()
+    };
+    let mut stem = match record_key {
+        Some(key) => format!(
+            "{}-{}",
+            filename_part(actor, MAX_STEM / 2 - 1),
+            filename_part(key, MAX_STEM / 2),
+        ),
+        None => filename_part(actor, MAX_STEM),
+    };
+    // Windows reserves these names even when they have an extension.
+    let basename = stem
+        .split('.')
+        .next()
+        .unwrap_or_default()
+        .to_ascii_uppercase();
+    if matches!(basename.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || basename
+            .strip_prefix("COM")
+            .or_else(|| basename.strip_prefix("LPT"))
+            .is_some_and(|suffix| matches!(suffix.as_bytes(), [b'1'..=b'9']))
+    {
+        stem.insert(0, '_');
+    }
+    PathBuf::from(format!("{stem}.png"))
 }
 
 fn render(command: &Command) -> Result<(RenderResult, Duration)> {
@@ -546,11 +593,11 @@ mod tests {
         let command = direct_command(cli.input.as_deref(), cli.theme, None).unwrap();
         assert!(
             matches!(command, Command::RenderProfile { common, output, .. }
-            if matches!(common.theme, Mode::Dim) && output == Path::new(PROFILE_PNG))
+            if matches!(common.theme, Mode::Dim) && output == Path::new("nasso.dev.png"))
         );
         assert!(
             matches!(direct_command(Some(post), Mode::Dark, None).unwrap(),
-            Command::Render { output, .. } if output == Path::new(POST_PNG))
+            Command::Render { output, .. } if output == Path::new("nasso.dev-example.png"))
         );
         assert!(
             direct_command(
@@ -576,6 +623,19 @@ mod tests {
         ] {
             assert!(direct_command(Some(input), Mode::Light, None).is_err());
         }
+    }
+
+    #[test]
+    fn automatic_filenames_are_portable_and_leave_room_for_collision_suffixes() {
+        assert_eq!(
+            png_path("did:plc:abc", Some("abc:~")),
+            Path::new("did-plc-abc-abc--.png")
+        );
+        assert_eq!(png_path("con.example", None), Path::new("_con.example.png"));
+        let actor = "a".repeat(250);
+        let path = png_path(&actor, Some("post123"));
+        assert!(path.to_str().unwrap().ends_with("-post123.png"));
+        assert!(path.as_os_str().len() <= 224);
     }
 
     #[test]

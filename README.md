@@ -13,7 +13,7 @@ skyshot 'https://bsky.app/profile/bsky.app/post/3n2ozugncr22j'
 skyshot @nasso.dev
 ```
 
-Skyshot shows progress while fetching and generating the image. Supported Kitty, iTerm2, and Sixel terminals show an inline preview above the render time and saved path. Skyshot saves `post.png` or `profile.png` in the current directory, using a numbered filename if needed. The saved path is clickable in terminals that support hyperlinks.
+Skyshot shows progress while fetching and generating the image. Supported Kitty, iTerm2, and Sixel terminals show an inline preview above the render time and saved path. Skyshot saves the PNG in the current directory with a name based on the profile or post, such as `nasso.dev.png` or `bsky.app-3n2ozugncr22j.png`. It uses a numbered filename if needed. The saved path is clickable in terminals that support hyperlinks.
 
 Use `--theme light|dim|dark` to choose the image theme. Light is the default. Use `-o image.png` to choose a filename or `-o -` to write PNG bytes to stdout. Run `node scripts/fonts.mjs` to download the pinned emoji and script fallback fonts.
 

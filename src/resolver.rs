@@ -11,6 +11,16 @@ pub struct PostLookup {
 }
 
 impl PostLookup {
+    /// Handle or DID from the supplied post locator.
+    pub fn actor(&self) -> &str {
+        &self.actor
+    }
+
+    /// Record key from the supplied post locator.
+    pub fn record_key(&self) -> &str {
+        &self.rkey
+    }
+
     /// Ask the public AppView for the DID if this locator uses a handle.
     pub fn handle_url(&self) -> Option<Url> {
         (!self.actor.starts_with("did:")).then(|| {
