@@ -11,7 +11,11 @@ use std::{
 };
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use reqwest::{Url, blocking::Client, redirect::Policy};
+use reqwest::{
+    StatusCode, Url,
+    blocking::{Client, Response},
+    redirect::Policy,
+};
 use serde::Deserialize;
 use skyshot::{
     ProfileInput, ProfileLayout, ProfileRenderOptions, RenderError, RenderInput, RenderOptions,
@@ -182,7 +186,8 @@ fn run() -> Result<()> {
 }
 
 fn direct_command(url: Option<&str>, theme: Mode, output: Option<PathBuf>) -> Result<Command> {
-    let invalid_url = "pass a public Bluesky post or profile URL (see skyshot --help)";
+    let invalid_url =
+        "Invalid Bluesky link. Copy a public post or profile URL from bsky.app and try again.";
     let url = url
         .filter(|url| url.starts_with("https://") || url.starts_with("at://"))
         .ok_or(invalid_url)?;
@@ -446,9 +451,9 @@ fn read_limit(reader: impl Read, limit: usize) -> Result<Vec<u8>> {
 }
 
 fn fetch(client: &Client, url: Url, limit: usize) -> Result<Vec<u8>> {
-    let response = client.get(url).send()?.error_for_status()?;
+    let response = send_request(client, url)?;
     if !response.status().is_success() {
-        return Err(format!("unexpected HTTP status {}", response.status()).into());
+        return Err(request_status(response.status(), response.url().path()).into());
     }
     if response
         .content_length()
@@ -457,6 +462,39 @@ fn fetch(client: &Client, url: Url, limit: usize) -> Result<Vec<u8>> {
         return Err(format!("response exceeds {limit} bytes").into());
     }
     read_limit(response, limit)
+}
+
+fn send_request(client: &Client, url: Url) -> Result<Response> {
+    client.get(url).send().map_err(|error| {
+        if error.is_timeout() {
+            "Bluesky took too long to respond. Check your connection and try again.".into()
+        } else if error.is_connect() {
+            "Could not connect to Bluesky. Check your internet connection and try again.".into()
+        } else {
+            error.into()
+        }
+    })
+}
+
+fn request_status(status: StatusCode, endpoint: &str) -> String {
+    match (status, endpoint) {
+        (StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND, "/xrpc/app.bsky.actor.getProfile") => {
+            "Bluesky could not find that profile. Open the profile in Bluesky and copy its current link.".into()
+        }
+        (StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND, "/xrpc/com.atproto.identity.resolveHandle") => {
+            "Bluesky could not find that handle. Open the post in Bluesky and copy its current link.".into()
+        }
+        (StatusCode::TOO_MANY_REQUESTS, _) => {
+            "Bluesky is receiving too many requests. Wait a moment and try again.".into()
+        }
+        (status, _) if status.is_server_error() => {
+            format!("Bluesky is temporarily unavailable (HTTP {status}). Try again later.")
+        }
+        (StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN, _) => {
+            "Bluesky denied access. Open the link in Bluesky and check that it is public.".into()
+        }
+        _ => format!("Bluesky returned HTTP {status}. Check the link and try again."),
+    }
 }
 
 fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
@@ -473,7 +511,7 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
         })
         .transpose()?;
     let url = lookup.thread_url(did.as_deref(), ancestors)?;
-    let response = client.get(url).send()?;
+    let response = send_request(client, url)?;
     let status = response.status();
     let bytes = read_limit(response, MAX_JSON)?;
     if status.is_success() {
@@ -486,7 +524,7 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
     {
         return Ok(br#"{"thread":{"$type":"app.bsky.feed.defs#notFoundPost"}}"#.to_vec());
     }
-    Err(format!("Bluesky AppView returned HTTP {status}").into())
+    Err(request_status(status, "/xrpc/app.bsky.feed.getPostThread").into())
 }
 
 #[cfg(test)]
@@ -515,5 +553,13 @@ mod tests {
             )
             .is_err()
         );
+    }
+
+    #[test]
+    fn bluesky_error_messages_explain_missing_profiles_and_service_failures() {
+        let endpoint = "/xrpc/app.bsky.actor.getProfile";
+        assert!(request_status(StatusCode::BAD_REQUEST, endpoint).contains("find that profile"));
+        assert!(request_status(StatusCode::TOO_MANY_REQUESTS, endpoint).contains("Wait a moment"));
+        assert!(request_status(StatusCode::BAD_GATEWAY, endpoint).contains("Try again later"));
     }
 }

@@ -88,7 +88,7 @@ pub fn write_png(png: &[u8], output: &Path) -> super::Result<()> {
     if output.as_os_str() == "-" {
         io::stdout().lock().write_all(png)?;
     } else {
-        fs::write(output, png)?;
+        fs::write(output, png).map_err(|error| save_error(output, error))?;
     }
     Ok(())
 }
@@ -103,7 +103,7 @@ fn save_default(png: &[u8], output: &Path) -> io::Result<PathBuf> {
                 if let Err(error) = file.write_all(png) {
                     drop(file);
                     let _ = fs::remove_file(&path);
-                    return Err(error);
+                    return Err(save_error(&path, error));
                 }
                 return Ok(path);
             }
@@ -111,9 +111,19 @@ fn save_default(png: &[u8], output: &Path) -> io::Result<PathBuf> {
                 path.set_file_name(format!("{stem}-{suffix}.png"));
                 suffix += 1;
             }
-            Err(error) => return Err(error),
+            Err(error) => return Err(save_error(&path, error)),
         }
     }
+}
+
+fn save_error(path: &Path, error: io::Error) -> io::Error {
+    let path = file_label(path, false);
+    io::Error::new(
+        error.kind(),
+        format!(
+            "Could not save {path} ({error}). Check that the folder exists and is writable, or choose another path with --output."
+        ),
+    )
 }
 
 fn interactive(stream: impl IsTerminal) -> bool {
