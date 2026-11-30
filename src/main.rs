@@ -37,12 +37,12 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
     arg_required_else_help = true,
     args_conflicts_with_subcommands = true,
     subcommand_negates_reqs = true,
-    after_help = "Examples\n  skyshot https://bsky.app/profile/nasso.dev --theme dim\n  skyshot https://bsky.app/profile/bsky.app/post/3n2ozugncr22j -o post.png"
+    after_help = "Examples\n  skyshot @nasso.dev --theme dim\n  skyshot https://bsky.app/profile/bsky.app/post/3n2ozugncr22j -o post.png"
 )]
 struct Cli {
-    /// Public Bluesky post or profile URL.
-    #[arg(value_name = "URL", required = true)]
-    url: Option<String>,
+    /// Public Bluesky post URL, profile URL, or profile handle.
+    #[arg(value_name = "URL_OR_HANDLE", required = true)]
+    input: Option<String>,
     /// Color theme for the image.
     #[arg(long, value_enum, default_value_t = Mode::Light)]
     theme: Mode,
@@ -100,7 +100,7 @@ struct RenderArgs {
 
 impl RenderArgs {
     fn client(&self) -> Result<Option<Client>> {
-        if !(self.input.starts_with("https://") || self.input.starts_with("at://")) {
+        if !is_remote(&self.input) {
             return Ok(None);
         }
         Ok(Some(
@@ -165,7 +165,7 @@ fn run() -> Result<()> {
     let explicit_output = cli.output.is_some();
     let command = match cli.command {
         Some(command) => command,
-        None => direct_command(cli.url.as_deref(), cli.theme, cli.output)?,
+        None => direct_command(cli.input.as_deref(), cli.theme, cli.output)?,
     };
     let (rendered, elapsed) = if direct {
         terminal::generating(|| render(&command))?
@@ -185,38 +185,45 @@ fn run() -> Result<()> {
     }
 }
 
-fn direct_command(url: Option<&str>, theme: Mode, output: Option<PathBuf>) -> Result<Command> {
-    let invalid_url =
-        "Invalid Bluesky link. Copy a public post or profile URL from bsky.app and try again.";
-    let url = url
-        .filter(|url| url.starts_with("https://") || url.starts_with("at://"))
-        .ok_or(invalid_url)?;
+fn is_remote(input: &str) -> bool {
+    input.starts_with("https://") || input.starts_with("at://")
+}
+
+fn direct_command(input: Option<&str>, theme: Mode, output: Option<PathBuf>) -> Result<Command> {
+    let invalid_input = "Invalid Bluesky link or handle. Copy a public URL from bsky.app or enter a handle like @nasso.dev.";
+    let input = input.map(str::trim).ok_or(invalid_input)?;
+    let remote = is_remote(input);
     let defaults = RenderOptions::default();
-    let common = RenderArgs {
-        input: url.to_owned(),
+    let mut common = RenderArgs {
+        input: input.to_owned(),
         width: defaults.width,
         scale: defaults.scale,
         theme,
         assets: None,
         fonts: None,
     };
-    if post_lookup(url).is_ok() {
-        Ok(Command::Render {
+    if remote && post_lookup(input).is_ok() {
+        return Ok(Command::Render {
             common,
             output: output.unwrap_or_else(|| POST_PNG.into()),
             ancestors: defaults.ancestors,
             time_zone: None,
-        })
-    } else if profile_url(url).is_ok() {
-        Ok(Command::RenderProfile {
-            common,
-            output: output.unwrap_or_else(|| PROFILE_PNG.into()),
-            layout: "auto".into(),
-            context: None,
-        })
-    } else {
-        Err(invalid_url.into())
+        });
     }
+
+    let profile = input.strip_prefix('@').unwrap_or(input);
+    if (!remote && profile.contains(':')) || profile_url(profile).is_err() {
+        return Err(invalid_input.into());
+    }
+    if !remote {
+        common.input = format!("https://bsky.app/profile/{profile}");
+    }
+    Ok(Command::RenderProfile {
+        common,
+        output: output.unwrap_or_else(|| PROFILE_PNG.into()),
+        layout: "auto".into(),
+        context: None,
+    })
 }
 
 fn render(command: &Command) -> Result<(RenderResult, Duration)> {
@@ -536,7 +543,7 @@ mod tests {
         let profile = "https://bsky.app/profile/nasso.dev?ref=/post/example";
         let post = "https://bsky.app/profile/nasso.dev/post/example/";
         let cli = Cli::try_parse_from(["skyshot", profile, "--theme", "dim"]).unwrap();
-        let command = direct_command(cli.url.as_deref(), cli.theme, None).unwrap();
+        let command = direct_command(cli.input.as_deref(), cli.theme, None).unwrap();
         assert!(
             matches!(command, Command::RenderProfile { common, output, .. }
             if matches!(common.theme, Mode::Dim) && output == Path::new(PROFILE_PNG))
@@ -553,6 +560,22 @@ mod tests {
             )
             .is_err()
         );
+    }
+
+    #[test]
+    fn profile_handles_use_the_same_renderer_as_profile_urls() {
+        for input in ["@nasso.dev", "nasso.dev", "  @nasso.dev\n"] {
+            let cli = Cli::try_parse_from(["skyshot", input]).unwrap();
+            let command = direct_command(cli.input.as_deref(), cli.theme, None).unwrap();
+            assert!(matches!(command, Command::RenderProfile { common, .. }
+                if common.input == "https://bsky.app/profile/nasso.dev"));
+        }
+        for input in [
+            "@nasso.dev/post/example",
+            "@https://bsky.app/profile/nasso.dev",
+        ] {
+            assert!(direct_command(Some(input), Mode::Light, None).is_err());
+        }
     }
 
     #[test]

@@ -10,6 +10,7 @@ Install from this repository with Rust 1.89 or newer. The optional font download
 cargo install --path . --locked
 skyshot 'https://bsky.app/profile/nasso.dev' --theme dim
 skyshot 'https://bsky.app/profile/bsky.app/post/3n2ozugncr22j'
+skyshot @nasso.dev
 ```
 
 Skyshot shows progress while fetching and generating the image. Supported Kitty, iTerm2, and Sixel terminals show an inline preview above the render time and saved path. Skyshot saves `post.png` or `profile.png` in the current directory, using a numbered filename if needed. The saved path is clickable in terminals that support hyperlinks.
