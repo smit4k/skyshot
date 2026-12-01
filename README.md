@@ -109,6 +109,7 @@ npm run test:fonts
 npm run bench
 SKYSHOT_VERIFY=1 sh scripts/build-wasm.sh
 npm run test:chrome
+npm run test:chrome:posts
 ```
 
-The Node tests compare encoded PNG bytes from both builds for the same inputs and assets. CI also compares the same frozen PNG corpus across Linux, macOS, and WASM. The Chrome check reports known layout differences and rejects new ones; `npm run test:chrome -- --strict` requires zero differences and currently fails. See [PERFORMANCE.md](PERFORMANCE.md) for measurements and oracle scope, and [SPEC.md](SPEC.md) for the visual reference, visibility rules, limits, and known differences.
+The Node tests compare encoded PNG bytes from both builds for the same inputs and assets. CI also compares the same frozen PNG corpus across Linux, macOS, and WASM. The Chrome check reports known layout differences and rejects new ones; `npm run test:chrome -- --strict` requires zero differences and currently fails. The full-post Chrome check compares frozen public Bluesky captures offline and reports content, line breaks, geometry, and pixel differences. See [PERFORMANCE.md](PERFORMANCE.md) for measurements and oracle scope, and [SPEC.md](SPEC.md) for the visual reference, visibility rules, limits, and known differences.

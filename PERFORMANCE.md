@@ -61,6 +61,33 @@ Current Chrome 158 post results:
 
 `test:chrome` rejects differences not recorded in `tests/fixtures/chrome-known-differences.json`; improvements may remove recorded failures. Author badge, clipping and theme-color checks always require zero failures. `--strict` also requires zero line-break, text-width and card geometry differences. `--update-baseline` explicitly accepts the current text/card failure fingerprints and must only follow review of the detailed report. A passing regression check does not certify full Chrome parity. Chrome/ICU changes can require baseline review.
 
+## Full-post Chrome comparison
+
+```sh
+SKYSHOT_VERIFY=1 sh scripts/build-wasm.sh
+npm run test:chrome:posts
+npm run test:chrome:posts -- --strict
+```
+
+The full-post check reads frozen [Bluesky web detail captures](tests/fixtures/chrome-posts/manifest.json). Each case records a public post URL, the viewport, render size, DPR, theme, web bundle and font URLs, and the DOM crop. The manifest also records Chrome's exact version and revision, the capture platform, locale, and frozen clock. Fixtures pair the AppView post and available ancestors with the visible media and a screenshot. Video autoplay is disabled during capture. The logged-out quote example retains only the restriction label from the hidden quote.
+
+The run uses the local fixtures and the same WASM render path as the browser package. It writes `target/chrome-post-report.json` with separate counts and per-post results for:
+
+- **Visible content.** Grapheme edits after normalizing whitespace and invisible directional marks.
+- **Body lines.** Edits between the visible lines from the selected post body.
+- **Geometry.** Frame, body, and visible image boxes compared with a 1 CSS px tolerance.
+- **Pixels.** The percentage of pixels with a difference over 8 in any RGB channel and the mean channel error. The comparison aligns the top-left corners and counts uncovered pixels as differences. A pixel pass allows up to 0.5% changed pixels.
+
+The first baseline compares 13 posts with zero skipped. Six match body lines and three match the checked geometry. Every capture has at least one content difference and exceeds the pixel budget. The regular run gates each case against the checked-in differences and reports skipped captures with their reasons. Strict mode requires every source to be captured and pass all four checks without render warnings. The frozen screenshot includes the capture platform's system fallback fonts.
+
+To refresh the references, use the Chrome build recorded in the manifest via `CHROME`, then capture into a scratch directory:
+
+```sh
+node scripts/capture-chrome-posts.mjs target/chrome-post-capture
+```
+
+The capture command visits the public post URLs in a fresh logged-out Chrome profile. Review the screenshots, AppView inputs, capture metadata, and skipped cases before replacing the fixtures. Use `npm run test:chrome:posts -- --update-baseline` after reviewing the new report and accepting the measured differences.
+
 ## Deterministic PNGs
 
 `tests/wasm.test.mjs` compares 51 frozen post variants and 17 profile variants byte for byte between native and WASM. Font tests also compare lazy and eager output as scripts are added. CI builds the same corpus on Linux and macOS for comparison with WASM artifacts.

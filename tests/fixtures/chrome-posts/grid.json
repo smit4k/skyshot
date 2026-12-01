@@ -1,0 +1,184 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ry3hbexak5ytsum7aazhpkbv/app.bsky.feed.post/3n3aykbp7p222",
+        "cid": "bafyreifn4zayakrstswrdw57s7msvh2s422frwccro4jxeciemy7h2tszq",
+        "author": {
+          "did": "did:plc:ry3hbexak5ytsum7aazhpkbv",
+          "handle": "jp.bsky.app",
+          "displayName": "Bluesky日本語（公式）",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+          "associated": {
+            "chat": {
+              "allowIncoming": "all",
+              "allowGroupInvites": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2026-03-31T23:39:06.356Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mikg6mqywn2r",
+                "isValid": true,
+                "createdAt": "2026-04-03T00:02:41.492Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-27T01:03:23.739Z",
+          "embed": {
+            "$type": "app.bsky.embed.images",
+            "images": [
+              {
+                "alt": "The CREATORSのBlueskyブース",
+                "aspectRatio": {
+                  "height": 4000,
+                  "width": 3000
+                },
+                "image": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreiceywcu4mvlhdnhwa36cs6lytonmwf4mbgiewupjy3dr4lq3kpr3q"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 1957298
+                }
+              },
+              {
+                "alt": "The CREATORSのBlueskyブースくじびき景品",
+                "aspectRatio": {
+                  "height": 3000,
+                  "width": 4000
+                },
+                "image": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreicmxevyigou4qazxz7f64ivxqbxeidmofzuhemyqgpcwrstlwivma"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 1964081
+                }
+              },
+              {
+                "alt": "The CREATORSのBlueskyブースくじボックス",
+                "aspectRatio": {
+                  "height": 4000,
+                  "width": 3000
+                },
+                "image": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreihxflqs3s6rr34g7vsyk7uykneqpfoljy4hqf6lhy4kvdt43t7mb4"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 1855428
+                }
+              },
+              {
+                "alt": "The CREATORS",
+                "aspectRatio": {
+                  "height": 3000,
+                  "width": 4000
+                },
+                "image": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreibovl32olbhr5y462ebb7unrjc6ka6da3wrqqxlon3uws75igjupq"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 1984117
+                }
+              }
+            ]
+          },
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#tag",
+                  "tag": "TheCREATORS"
+                }
+              ],
+              "index": {
+                "byteEnd": 175,
+                "byteStart": 163
+              }
+            }
+          ],
+          "langs": [
+            "ja"
+          ],
+          "text": "本日、東京・秋葉原のThe CREATORSイベントにブース出展しています。くじ引きもありますので、ぜひお立ち寄りください！\n#TheCREATORS"
+        },
+        "embed": {
+          "images": [
+            {
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreiceywcu4mvlhdnhwa36cs6lytonmwf4mbgiewupjy3dr4lq3kpr3q",
+              "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreiceywcu4mvlhdnhwa36cs6lytonmwf4mbgiewupjy3dr4lq3kpr3q",
+              "alt": "The CREATORSのBlueskyブース",
+              "aspectRatio": {
+                "height": 4000,
+                "width": 3000
+              }
+            },
+            {
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreicmxevyigou4qazxz7f64ivxqbxeidmofzuhemyqgpcwrstlwivma",
+              "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreicmxevyigou4qazxz7f64ivxqbxeidmofzuhemyqgpcwrstlwivma",
+              "alt": "The CREATORSのBlueskyブースくじびき景品",
+              "aspectRatio": {
+                "height": 3000,
+                "width": 4000
+              }
+            },
+            {
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreihxflqs3s6rr34g7vsyk7uykneqpfoljy4hqf6lhy4kvdt43t7mb4",
+              "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreihxflqs3s6rr34g7vsyk7uykneqpfoljy4hqf6lhy4kvdt43t7mb4",
+              "alt": "The CREATORSのBlueskyブースくじボックス",
+              "aspectRatio": {
+                "height": 4000,
+                "width": 3000
+              }
+            },
+            {
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreibovl32olbhr5y462ebb7unrjc6ka6da3wrqqxlon3uws75igjupq",
+              "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreibovl32olbhr5y462ebb7unrjc6ka6da3wrqqxlon3uws75igjupq",
+              "alt": "The CREATORS",
+              "aspectRatio": {
+                "height": 3000,
+                "width": 4000
+              }
+            }
+          ],
+          "$type": "app.bsky.embed.images#view"
+        },
+        "bookmarkCount": 14,
+        "replyCount": 1,
+        "repostCount": 153,
+        "likeCount": 450,
+        "quoteCount": 19,
+        "indexedAt": "2026-11-27T01:03:34.641Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i": "assets/398f551f5e30471a2bd737746654fdd4f4d1d3bf044afbed551a7251f8b12efa.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreiceywcu4mvlhdnhwa36cs6lytonmwf4mbgiewupjy3dr4lq3kpr3q": "assets/96d29b6b2dda0079b037e784d3bf650e4c147ed0d60efebc7e70558898c3b5dc.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreicmxevyigou4qazxz7f64ivxqbxeidmofzuhemyqgpcwrstlwivma": "assets/fd37448eaa993501fc5230b0fd86d673599f860c46026b32120cfb5c475c173f.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreihxflqs3s6rr34g7vsyk7uykneqpfoljy4hqf6lhy4kvdt43t7mb4": "assets/2718f2f9d726ba26ef62d10388be844cac80e27e49f8d3ba9eac927f069d8152.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreibovl32olbhr5y462ebb7unrjc6ka6da3wrqqxlon3uws75igjupq": "assets/7fa63141e4b29dbc1eeb6b114c46e3c722cc8412d2a7ffd62c3a8315a6b2cbdb.webp"
+  }
+}

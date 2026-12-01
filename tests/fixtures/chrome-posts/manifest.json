@@ -1,0 +1,953 @@
+{
+  "snapshotAt": "2026-12-01T20:58:56.364Z",
+  "browser": "Chrome/158.0.8127.107",
+  "browserRevision": "@03768130ff041b65ae5b9ec12e4f1902756ffb44",
+  "platform": "darwin",
+  "locale": "en-US",
+  "cases": [
+    {
+      "id": "text",
+      "url": "https://bsky.app/profile/zed.dev/post/3n37b2auidu25",
+      "fixture": "text.json",
+      "reference": "text.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 366
+        },
+        "text": "Zed\n@zed.dev\nFollow\nHello hello! We're heading to Berlin for our final meetup of the year! Tom Houlé will give a talk on Delta, the data model that powers it and how it’s a better foundation for version control and collaboration between humans and agents.Link to RSVP in thread.\n1/2\n8:30 AM · Nov 26, 2026\n18\nlikes\n1\n18",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 176
+          },
+          "lines": [
+            "Hello hello! We're heading to Berlin for our",
+            "final meetup of the year! Tom Houlé will give",
+            "a talk on Delta, the data model that powers it",
+            "and how it’s a better foundation for version",
+            "control and collaboration between humans",
+            "and agents.",
+            "",
+            "Link to RSVP in thread.1/2"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:h4nlizncnhhcq7mwpz3uuvzk/bafkreie2fu2rmu2lkdhwbboycmifdm5ybax6hqik4fkqqqdensielmwile",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "reply",
+      "url": "https://bsky.app/profile/bsky.app/post/3n2ozugncr22j",
+      "fixture": "reply.json",
+      "reference": "reply.png",
+      "options": {
+        "width": 600,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 1400,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 600,
+          "h": 306
+        },
+        "text": "Bluesky\n@bsky.app\nFollow\nView counts—now available in beta—appear on posts from Nov 18 and later with 100+ views. Again, they only appear on your own posts, and only you can see them. Enable beta features in settings to try them out, and let us know what you think.\n3/3\n9:39 PM · Nov 19, 2026\n74\nreposts\n30\nquotes\n1.5K\nlikes\n25\nsaves\n82\n104\n1.5K",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 54,
+            "w": 568,
+            "h": 132
+          },
+          "lines": [
+            "View counts—now available in beta—appear on posts from Nov 18 and",
+            "later with 100+ views.",
+            "",
+            "Again, they only appear on your own posts, and only you can see them.",
+            "Enable beta features in settings to try them out, and let us know what",
+            "you think.3/3"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+            "x": 16,
+            "y": 0,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "image",
+      "url": "https://bsky.app/profile/bsky.app/post/3n2m24be4e223",
+      "fixture": "image.json",
+      "reference": "image.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 784
+        },
+        "text": "Bluesky\n@bsky.app\nFollow\nEncrypted DMs from your Bluesky profile—now for Android and iOS!Our friends at Germ have built end-to-end encrypted messaging, including voice notes, on the same open protocol as Bluesky. Log in to Germ with your Bluesky account for fully private DMs.Try it:\n@germnetwork.com\n1/2\nALT\n5:05 PM · Nov 18, 2026\n544\nreposts\n144\nquotes\n3.3K\nlikes\n510\nsaves\n137\n688\n3.3K",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 220
+          },
+          "lines": [
+            "Encrypted DMs from your Bluesky profile—",
+            "now for Android and iOS!",
+            "",
+            "Our friends at Germ have built end-to-end",
+            "encrypted messaging, including voice notes,",
+            "on the same open protocol as Bluesky. Log in",
+            "to Germ with your Bluesky account for fully",
+            "private DMs.",
+            "",
+            "Try it: @germnetwork.com1/2"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreiau3zyexluy3ri4q4az2fiiagzsmn5x4drfv2pttv7z4bzxd7nopu",
+            "x": 16,
+            "y": 302,
+            "w": 358,
+            "h": 358
+          }
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "url": "https://bsky.app/profile/jp.bsky.app/post/3n3aykbp7p222",
+      "fixture": "grid.json",
+      "reference": "grid.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "dark",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 559
+        },
+        "text": "Bluesky日本語（公式）\n@jp.bsky.app\nFollow\n本日、東京・秋葉原のThe CREATORSイベントにブース出展しています。くじ引きもありますので、ぜひお立ち寄りください！\n#TheCREATORS\nTranslate\nALT\nALT\nALT\nALT\n1:03 AM · Nov 27, 2026\n153\nreposts\n19\nquotes\n450\nlikes\n14\nsaves\n1\n172\n450",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 88
+          },
+          "lines": [
+            "本日、東京・秋葉原のThe CREATORSイベン",
+            "トにブース出展しています。くじ引きもありま",
+            "すので、ぜひお立ち寄りください！",
+            "#TheCREATORS"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreiceywcu4mvlhdnhwa36cs6lytonmwf4mbgiewupjy3dr4lq3kpr3q",
+            "x": 16,
+            "y": 195,
+            "w": 177,
+            "h": 118
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreicmxevyigou4qazxz7f64ivxqbxeidmofzuhemyqgpcwrstlwivma",
+            "x": 197,
+            "y": 195,
+            "w": 177,
+            "h": 118
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreihxflqs3s6rr34g7vsyk7uykneqpfoljy4hqf6lhy4kvdt43t7mb4",
+            "x": 16,
+            "y": 317,
+            "w": 177,
+            "h": 118
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreibovl32olbhr5y462ebb7unrjc6ka6da3wrqqxlon3uws75igjupq",
+            "x": 197,
+            "y": 317,
+            "w": 177,
+            "h": 118
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery",
+      "url": "https://bsky.app/profile/jerilryan.bsky.social/post/3mz263w23ik2f",
+      "fixture": "gallery.json",
+      "reference": "gallery.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 450
+        },
+        "text": "Jeri Ryan (official account\n@jerilryan.bsky.social\nFollow\nThis one hurts. 💔Rest well, Patrick. 🖖🏼\n1/5\n2/5\n9:03 PM · Oct 29, 2026\n4.3K\nreposts\n198\nquotes\n38K\nlikes\n408\nsaves\n775\n4.5K\n38K",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 44
+          },
+          "lines": [
+            "This one hurts. 💔",
+            "Rest well, Patrick. 🖖🏼"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:fgxcknpm4lhmzizgyqq73bo6/bafkreibrrwhlkjier2dv7s5ozn4xj756pp7ok3bocqernjlnrci44rq4ku",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fgxcknpm4lhmzizgyqq73bo6/bafkreif4g5ennietruizd4uteijjujdk5dgxhrcpvbqe7hxo5pqh6qprv4",
+            "x": 16,
+            "y": 126,
+            "w": 162,
+            "h": 200
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fgxcknpm4lhmzizgyqq73bo6/bafkreicq7lkbndb6cqfyzlgpsfjpdmvobenc7l5ogo26o3vcz7jjyrgksu",
+            "x": 186,
+            "y": 126,
+            "w": 150,
+            "h": 200
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fgxcknpm4lhmzizgyqq73bo6/bafkreihjqe3nngh47nmg7z7iteub6oyj7qqztus7kro6yq7zi63mbkilie",
+            "x": 344,
+            "y": 126,
+            "w": 46,
+            "h": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "portrait-video",
+      "url": "https://bsky.app/profile/bsky.app/post/3n2opitxdyc2j",
+      "fixture": "portrait-video.json",
+      "reference": "portrait-video.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 758
+        },
+        "text": "Bluesky\n@bsky.app\nFollow\nv1.138 is live!View counts are available in beta! Now you can see how many people your posts are reaching. The numbers are private — they only appear on your own posts and only to you. To turn them on, enable beta features here:\nbsky.app/settings/bet...\n. Let us know what you think.\n1/3\nALT\n0:00\n/\n0:10\n6:33 PM · Nov 19, 2026\n379\nreposts\n1.1K\nquotes\n2.8K\nlikes\n222\nsaves\n794\n1.5K\n2.8K",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 198
+          },
+          "lines": [
+            "v1.138 is live!",
+            "",
+            "View counts are available in beta! Now you",
+            "can see how many people your posts are",
+            "reaching. The numbers are private — they",
+            "only appear on your own posts and only to",
+            "you. To turn them on, enable beta features",
+            "here: bsky.app/settings/bet.... Let us know",
+            "what you think.1/3"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://video.bsky.app/watch/did%3Aplc%3Az72i7hdynmk6r22z27h6tvur/bafkreiavlqznqay24hdpwzzr7tjsy65gbjggiwug2djr6nfw7lszaztrk4/thumbnail.jpg",
+            "x": 16,
+            "y": 276,
+            "w": 358,
+            "h": 358
+          }
+        ]
+      }
+    },
+    {
+      "id": "link-card",
+      "url": "https://bsky.app/profile/atproto.com/post/3n3mvvswphc2d",
+      "fixture": "link-card.json",
+      "reference": "link-card.png",
+      "options": {
+        "width": 600,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 1400,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 600,
+          "h": 457
+        },
+        "text": "AT Protocol Developers\n@atproto.com\nFollow\nFolks... we have liftoff. In Space(s), that is! The Spaces public beta is now live for you to build on. Read our docs, and check out what the community is already doing! Start with our release announcement:\natproto.com/blog/the-spa...\nThe Spaces Public Beta is Now Live\nThe biggest expansion of the AT Protocol since inception is now ready for a new generation apps.\nDecember 1, 2026\nA\nAT Protocol\nby @atproto.com\nView publication\n6:48 PM · Dec 1, 2026\n60\nreposts\n18\nquotes\n196\nlikes\n22\nsaves\n12\n78\n196",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 568,
+            "h": 88
+          },
+          "lines": [
+            "Folks... we have liftoff. In Space(s), that is! The Spaces public beta is",
+            "now live for you to build on. Read our docs, and check out what the",
+            "community is already doing! Start with our release announcement:",
+            "atproto.com/blog/the-spa..."
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "quote",
+      "url": "https://bsky.app/profile/jp.bsky.app/post/3mp5ngjt3dc2q",
+      "fixture": "quote.json",
+      "reference": "quote.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "dim",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 680
+        },
+        "text": "Bluesky日本語（公式）\n@jp.bsky.app\nFollow\nBlueskyは2023年2月、招待制のプラットフォームとして始まりました。2026年6月現在、ユーザー数は4,500万人に。ちなみにこれは、アルゼンチンの人口とほぼ同じ規模です。ここまで一緒に歩んでくださって、ありがとうございます。💙次の4,500万アカウントに向けてこれからも進んでいきます。\nTranslate\nBluesky\n@bsky.app\n·\n5mo\nBluesky launched in February 2023 as an invite-only platform.As of June 2026, we have 45 million users.For reference, that's almost the population of Argentina.Thank you for being here with us 💙Here’s to the next 45 million accounts.\n12:04 AM · Jun 26, 2026\n1K\nreposts\n25\nquotes\n2.9K\nlikes\n39\nsaves\n9\n1K\n2.9K",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 242
+          },
+          "lines": [
+            "Blueskyは2023年2月、招待制のプラットフォ",
+            "ームとして始まりました。",
+            "2026年6月現在、ユーザー数は4,500万人に。",
+            "ちなみにこれは、アルゼンチンの人口とほぼ同",
+            "じ規模です。",
+            "",
+            "ここまで一緒に歩んでくださって、ありがとう",
+            "ございます。💙",
+            "",
+            "次の4,500万アカウントに向けてこれからも進",
+            "んでいきます。"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+            "x": 29,
+            "y": 362.5,
+            "w": 16,
+            "h": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "quote-with-media",
+      "url": "https://bsky.app/profile/jp.bsky.app/post/3n2aevcansk23",
+      "fixture": "quote-with-media.json",
+      "reference": "quote-with-media.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 1001
+        },
+        "text": "Bluesky日本語（公式）\n@jp.bsky.app\nFollow\n今日のBlueskyハッカソンに参加される皆さんへのご案内です。11:30開場、12時スタートになります。お待ちしています🙌\nevents.kojira.io/e/b49ed853\nTranslate\nBluesky Hackathon in Tokyo vol.2\nBlueskyを便利に使うツールやATプロトコルを活用したサービスなど、あなたのアイディアを形にしてみません\nevents.kojira.io\nShino3（しのさん）\n@shino3.net\n·\n17d\n今日のBluesky Hackathon in Tokyo vol.2会場までの経路です。正面の階段を登り、2階の入口から入ります。右手側に ROOM A, ROOM Bと記載があるので、ROOM Aの方に向かいます。奥のドア開けたところが会場です。\n1:46 AM · Nov 14, 2026\n26\nreposts\n2\nquotes\n111\nlikes\n8\nsaves\n28\n111",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 110
+          },
+          "lines": [
+            "今日のBlueskyハッカソンに参加される皆さん",
+            "へのご案内です。",
+            "11:30開場、12時スタートになります。お待ち",
+            "しています🙌",
+            "events.kojira.io/e/b49ed853"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreib2hv4r5wneas7mdnfbpmjdg7dd32et6c6oqeauyce67p5rzu776m",
+            "x": 17,
+            "y": 218,
+            "w": 356,
+            "h": 186.890625
+          },
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreif24lymf7crep2yhgfujpkt3ijvsch6y6ghynu76uyk3ith2l6g7m",
+            "x": 29,
+            "y": 530.390625,
+            "w": 16,
+            "h": 16
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhjiqsydpyzup4uigrkbsvwcjawbwfd5edil6wb75opvjwvvm5im",
+            "x": 29,
+            "y": 698.890625,
+            "w": 165,
+            "h": 165
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreifuce3h7w4tkaiteo6io4kjcaho7gqcjdkh47gbaqgdcfqaihiipi",
+            "x": 196,
+            "y": 698.890625,
+            "w": 165,
+            "h": 81.5
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhhmym5qsoiyo5ptrfjsspxzaqz25zivzjybrghzo2erjzqckhgq",
+            "x": 196,
+            "y": 782.390625,
+            "w": 165,
+            "h": 81.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "quote-unavailable",
+      "url": "https://bsky.app/profile/kevincollier.bsky.social/post/3lxhowouil22q",
+      "fixture": "quote-unavailable.json",
+      "reference": "quote-unavailable.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 708
+        },
+        "text": "Kevin Collier\n@kevincollier.bsky.social\nFollow\nAlso, we have data now showing that being in a data breach really does increase your chance of being a victim of identity theft, even if you never slip up and leak or accidentally authorize something you shouldn't.\nSocial Security number leaked? Chances are, a criminal is already trying to use it\nA study found that people whose Social Security numbers are leaked through data breaches are far\nwww.nbcnews.com\nDeleted\n1:53 PM · Aug 28, 2025\n14\nreposts\n1\nquote\n43\nlikes\n15\n43",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 132
+          },
+          "lines": [
+            "Also, we have data now showing that being",
+            "in a data breach really does increase your",
+            "chance of being a victim of identity theft,",
+            "even if you never slip up and leak or",
+            "accidentally authorize something you",
+            "shouldn't."
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreiemsralswwfuky64lv2rfzlvvov7mf47fsjrnm25nzn5n7riep2vq",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          },
+          {
+            "url": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreihglqm4rkioljgkjkzhrtuc5bwszxpgmj457wemdtim3tx3yofuqy",
+            "x": 17,
+            "y": 215,
+            "w": 356,
+            "h": 186.890625
+          }
+        ]
+      }
+    },
+    {
+      "id": "logged-out-quote",
+      "url": "https://bsky.app/profile/mnemosy.bsky.social/post/3n2blsmo2vs26",
+      "fixture": "logged-out-quote.json",
+      "reference": "logged-out-quote.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 319
+        },
+        "text": "Mnemosyne\n@mnemosy.bsky.social\nFollow\n#Birds\n. Yes, this is a bird.\nSign-in Required\nLabeled by the author.\nLearn more.\n1:22 PM · Nov 14, 2026\n2\nlikes\n2",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 358,
+            "h": 22
+          },
+          "lines": [
+            "#Birds. Yes, this is a bird."
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:z73itc7wgfmimq6m76xwwkcl/bafkreidfdckyhgpnfbdxijqktvz6yk5m7mhq2q2elpzqywd5znov5siuku",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed-script",
+      "url": "https://bsky.app/profile/jp.bsky.app/post/3n2ztvxrfcc24",
+      "fixture": "mixed-script.json",
+      "reference": "mixed-script.png",
+      "options": {
+        "width": 390,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 390,
+          "h": 548
+        },
+        "text": "Bluesky日本語（公式）\n@jp.bsky.app\nFollow\n「三人称」は文法上の分類を指す言葉で、この欄に入るのは she/her などの語そのものであることから、「代名詞」（人称代名詞）とするのが適切と考えています。日本語の他サービスや報道でも、この文脈では「代名詞」「人称代名詞」と訳されることが多いようです。例:\nsupport.zoom.com/hc/ja/articl...\nYouTube / Discord / GitHub / Microsoft Teams / Slack などでも「代名詞」という翻訳が採用されています。ご提案ありがとうございました。今後もなにかお気づきの点がありましたらお知らせください。\n4:51 AM · Nov 24, 2026\n2\nlikes\n1\n2",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 54,
+            "w": 358,
+            "h": 374
+          },
+          "lines": [
+            "「三人称」は文法上の分類を指す言葉で、こ",
+            "の欄に入るのは she/her などの語そのものであ",
+            "ることから、「代名詞」（人称代名詞）とする",
+            "のが適切と考えています。日本語の他サービス",
+            "や報道でも、この文脈では「代名詞」「人称",
+            "代名詞」と訳されることが多いようです。",
+            "",
+            "例:",
+            "support.zoom.com/hc/ja/articl...",
+            "",
+            "YouTube / Discord / GitHub / Microsoft",
+            "Teams / Slack などでも「代名詞」という翻訳",
+            "が採用されています。",
+            "",
+            "ご提案ありがとうございました。今後もなにか",
+            "お気づきの点がありましたらお知らせくださ",
+            "い。"
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+            "x": 16,
+            "y": 0,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "narrow-links",
+      "url": "https://bsky.app/profile/atproto.com/post/3n2lvp7xtbk2r",
+      "fixture": "narrow-links.json",
+      "reference": "narrow-links.png",
+      "options": {
+        "width": 280,
+        "scale": 2,
+        "theme": "light",
+        "timeZone": "UTC",
+        "hour12": true
+      },
+      "viewport": {
+        "width": 280,
+        "height": 1100
+      },
+      "client": {
+        "scripts": [
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__expo-metro-runtime-97909aeb67d3ab36de58c840497d2730.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/__common-e8eb14496cb96a796ebb60e408775ef9.js",
+          "https://web-cdn.bsky.app/static/_expo/static/js/web/index-b99cb4c2feef3ab088dd7100eab423ff.js"
+        ],
+        "stylesheets": [
+          "https://web-cdn.bsky.app/static/_expo/static/css/style-94e56ab66ad45dc782a29deac0731bdb.css",
+          "https://web-cdn.bsky.app/static/_expo/static/css/ReactCrop-718bc6539c6403aeb01b0d6a1cd7748f.css"
+        ]
+      },
+      "fonts": [
+        "https://web-cdn.bsky.app/static/assets/assets/fonts/inter/InterVariable.2bf3d951bf9d6109437ea0874bbf12fb.woff2"
+      ],
+      "dom": {
+        "frame": {
+          "w": 280,
+          "h": 538
+        },
+        "text": "AT Protocol\n@atproto.com\nFollow\nICYMI\n@ietf.org\n127 is happening this week in San Francisco and AT Protocol is on the agenda today\ndatatracker.ietf.org/meeting/127/...\nhttps://datatracker.ietf.org/meeting/127/materials/agenda-127-atp\n# ATP Hybrid Meeting @IETF-127Wednesday 18 November 2026Room: Continental 409:00 - 11:00 Local\ndatatracker.ietf.org\n3:46 PM · Nov 18, 2026\n5\nreposts\n25\nlikes\n2\nsaves\n5\n25",
+        "body": {
+          "box": {
+            "x": 16,
+            "y": 70,
+            "w": 248,
+            "h": 154
+          },
+          "lines": [
+            "ICYMI @ietf.org 127 is",
+            "happening this week in San",
+            "Francisco and AT Protocol is",
+            "on the agenda today",
+            "",
+            "datatracker.ietf.org/meeting/12",
+            "7/..."
+          ]
+        },
+        "images": [
+          {
+            "url": "https://cdn.bsky.app/img/avatar_thumbnail/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+            "x": 16,
+            "y": 16,
+            "w": 42,
+            "h": 42
+          }
+        ]
+      }
+    }
+  ],
+  "skipped": []
+}

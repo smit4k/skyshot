@@ -1,0 +1,74 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:z73itc7wgfmimq6m76xwwkcl/app.bsky.feed.post/3n2blsmo2vs26",
+        "cid": "bafyreidfqfhwkiywhvt2xb3xpfylep2f2xd4yeemgqlx67llnjcall5eha",
+        "author": {
+          "did": "did:plc:z73itc7wgfmimq6m76xwwkcl",
+          "handle": "mnemosy.bsky.social",
+          "displayName": "Mnemosyne",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z73itc7wgfmimq6m76xwwkcl/bafkreidfdckyhgpnfbdxijqktvz6yk5m7mhq2q2elpzqywd5znov5siuku",
+          "associated": {
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2024-12-07T10:43:35.645Z"
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-14T13:22:53.147Z",
+          "embed": {
+            "$type": "app.bsky.embed.record",
+            "record": {
+              "cid": "bafyreiavd7biulo2qvyhub3yamebqmfbje5oqvydhsx6yocpyj2hkwmlq4",
+              "uri": "at://did:plc:djuj57armcsoyzmdfeg7i4qf/app.bsky.feed.post/3mzod4qisq22c"
+            }
+          },
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#tag",
+                  "tag": "Birds"
+                }
+              ],
+              "index": {
+                "byteEnd": 6,
+                "byteStart": 0
+              }
+            }
+          ],
+          "langs": [
+            "en"
+          ],
+          "text": "#Birds. Yes, this is a bird."
+        },
+        "embed": {
+          "record": {
+            "$type": "app.bsky.embed.record#viewRecord",
+            "labels": [
+              {
+                "val": "!no-unauthenticated"
+              }
+            ]
+          },
+          "$type": "app.bsky.embed.record#view"
+        },
+        "bookmarkCount": 0,
+        "replyCount": 0,
+        "repostCount": 0,
+        "likeCount": 2,
+        "quoteCount": 0,
+        "indexedAt": "2026-11-14T13:22:54.250Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:z73itc7wgfmimq6m76xwwkcl/bafkreidfdckyhgpnfbdxijqktvz6yk5m7mhq2q2elpzqywd5znov5siuku": "assets/2a569149e6e4027bb86df7ccd4ac77d0de5c01dd9f8903eacc09b8516c6fb882.webp"
+  }
+}

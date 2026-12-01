@@ -1,0 +1,102 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3n2lvp7xtbk2r",
+        "cid": "bafyreidanlotfsdunvpcag5nfx3jg7zdpx35gqlxo66vmbpmtgr5zumm2y",
+        "author": {
+          "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+          "handle": "atproto.com",
+          "displayName": "AT Protocol Developers",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+          "associated": {
+            "chat": {
+              "allowIncoming": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2023-04-26T06:19:25.508Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+                "isValid": true,
+                "createdAt": "2025-04-21T10:47:29.941Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-18T15:46:33.974Z",
+          "embed": {
+            "$type": "app.bsky.embed.external",
+            "external": {
+              "description": "# ATP Hybrid Meeting @IETF-127\nWednesday 18 November 2026\nRoom: Continental 4\n09:00 - 11:00 Local\nLog into the IETF datatracker to access:\n* [MeetEcho](https://meetings.conf.meetecho.com/ietf127/?sess...",
+              "title": "https://datatracker.ietf.org/meeting/127/materials/agenda-127-atp",
+              "uri": "https://datatracker.ietf.org/meeting/127/materials/agenda-127-atp"
+            }
+          },
+          "facets": [
+            {
+              "$type": "app.bsky.richtext.facet",
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#mention",
+                  "did": "did:plc:foxkcdp2jhdxd75z7uuqu3s2"
+                }
+              ],
+              "index": {
+                "byteEnd": 15,
+                "byteStart": 6
+              }
+            },
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://datatracker.ietf.org/meeting/127/materials/agenda-127-atp"
+                }
+              ],
+              "index": {
+                "byteEnd": 136,
+                "byteStart": 100
+              }
+            }
+          ],
+          "langs": [
+            "en"
+          ],
+          "text": "ICYMI @ietf.org 127 is happening this week in San Francisco and AT Protocol is on the agenda today\n\ndatatracker.ietf.org/meeting/127/..."
+        },
+        "embed": {
+          "external": {
+            "uri": "https://datatracker.ietf.org/meeting/127/materials/agenda-127-atp",
+            "title": "https://datatracker.ietf.org/meeting/127/materials/agenda-127-atp",
+            "description": "# ATP Hybrid Meeting @IETF-127\nWednesday 18 November 2026\nRoom: Continental 4\n09:00 - 11:00 Local\nLog into the IETF datatracker to access:\n* [MeetEcho](https://meetings.conf.meetecho.com/ietf127/?sess..."
+          },
+          "$type": "app.bsky.embed.external#view"
+        },
+        "bookmarkCount": 2,
+        "replyCount": 0,
+        "repostCount": 5,
+        "likeCount": 25,
+        "quoteCount": 0,
+        "indexedAt": "2026-11-18T15:46:34.445Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u": "assets/f060a6f89d7e3444b3232bd45ed3007cf0bd558de135cd384a3420a283b32eec.webp"
+  }
+}

@@ -81,6 +81,8 @@ pub(crate) fn profile(
         warnings,
         time_zone: chrono_tz::UTC,
         hour12: true,
+        #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+        post_body: None,
     };
     let width = options.width as f32;
     let height = if input.unavailable() {
@@ -92,6 +94,8 @@ pub(crate) fn profile(
         background: colors.background,
         height: height + 8.0,
         items: layout.items,
+        #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+        post_body: None,
     }
 }
 

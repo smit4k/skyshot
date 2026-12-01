@@ -71,6 +71,8 @@ pub(crate) fn post(
         hour12: options.hour12,
         items: Vec::new(),
         warnings,
+        #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+        post_body: None,
     };
     let width = options.width as f32 - 2.0 * PAD;
     let selected_visible =
@@ -105,6 +107,8 @@ pub(crate) fn post(
         background: colors.background,
         height: y + PAD,
         items: layout.items,
+        #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+        post_body: layout.post_body,
     }
 }
 
@@ -115,6 +119,8 @@ pub(crate) struct Layout<'a> {
     pub(crate) hour12: bool,
     pub(crate) items: Vec<Item>,
     pub(crate) warnings: &'a mut Vec<Warning>,
+    #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+    pub(crate) post_body: Option<(usize, f32)>,
 }
 
 impl Layout<'_> {
@@ -311,6 +317,10 @@ impl Layout<'_> {
             y = self.notice("Content warning", x, y, w) + 8.0;
         }
         if !post.record.text.is_empty() {
+            #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+            if !compact {
+                self.post_body = Some((self.items.len(), w));
+            }
             let spans = spans(&post.record, self.colors.link, self.warnings);
             let size = if compact { MEDIUM } else { LARGE };
             let size = if post.record.facets.is_empty() && emoji_only(&post.record.text) {

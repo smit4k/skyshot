@@ -1,0 +1,196 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3n3mvvswphc2d",
+        "cid": "bafyreidd2fneejcai476deikcqmiw25vc45txluinyzf5hyf2dcegi2uui",
+        "author": {
+          "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+          "handle": "atproto.com",
+          "displayName": "AT Protocol Developers",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+          "associated": {
+            "chat": {
+              "allowIncoming": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2023-04-26T06:19:25.508Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+                "isValid": true,
+                "createdAt": "2025-04-21T10:47:29.941Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-12-01T18:48:06.554Z",
+          "embed": {
+            "$type": "app.bsky.embed.external",
+            "external": {
+              "associatedRefs": [
+                {
+                  "$type": "com.atproto.repo.strongRef",
+                  "cid": "bafyreicg42vz772dayvfc3hvdnd6xmjw7dr25wvkmvgp5gorglv4samlvy",
+                  "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.document/3n3muqkl5d624"
+                },
+                {
+                  "$type": "com.atproto.repo.strongRef",
+                  "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+                  "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223"
+                }
+              ],
+              "description": "The biggest expansion of the AT Protocol since inception is now ready for a new generation apps.",
+              "title": "The Spaces Public Beta is Now Live - AT Protocol",
+              "uri": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+            }
+          },
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+                }
+              ],
+              "index": {
+                "byteEnd": 234,
+                "byteStart": 207
+              }
+            }
+          ],
+          "langs": [
+            "en"
+          ],
+          "text": "Folks... we have liftoff. In Space(s), that is! The Spaces public beta is now live for you to build on. Read our docs, and check out what the community is already doing! Start with our release announcement: atproto.com/blog/the-spa..."
+        },
+        "embed": {
+          "external": {
+            "uri": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+            "title": "The Spaces Public Beta is Now Live",
+            "description": "The biggest expansion of the AT Protocol since inception is now ready for a new generation apps.",
+            "createdAt": "2026-12-01T05:00:00.000Z",
+            "updatedAt": "2026-12-01T18:40:19.979Z",
+            "source": {
+              "uri": "https://atproto.com/blog",
+              "title": "AT Protocol",
+              "description": "Documentation, guides, and updates for the AT Protocol - the decentralized foundation for social networking.",
+              "theme": {
+                "backgroundRGB": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "$type": "app.bsky.embed.external#colorRGB"
+                },
+                "foregroundRGB": {
+                  "r": 24,
+                  "g": 24,
+                  "b": 27,
+                  "$type": "app.bsky.embed.external#colorRGB"
+                },
+                "accentRGB": {
+                  "r": 234,
+                  "g": 179,
+                  "b": 8,
+                  "$type": "app.bsky.embed.external#colorRGB"
+                },
+                "accentForegroundRGB": {
+                  "r": 24,
+                  "g": 24,
+                  "b": 27,
+                  "$type": "app.bsky.embed.external#colorRGB"
+                }
+              },
+              "$type": "app.bsky.embed.external#viewExternalSource"
+            },
+            "associatedProfiles": [
+              {
+                "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+                "handle": "atproto.com",
+                "displayName": "AT Protocol Developers",
+                "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u",
+                "associated": {
+                  "chat": {
+                    "allowIncoming": "none"
+                  },
+                  "activitySubscription": {
+                    "allowSubscriptions": "followers"
+                  }
+                },
+                "labels": [],
+                "createdAt": "2023-04-26T06:19:25.508Z",
+                "verification": {
+                  "verifications": [
+                    {
+                      "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                      "issuerDisplayName": "Bluesky",
+                      "issuerHandle": "bsky.app",
+                      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3lndpv6ijlo2l",
+                      "isValid": true,
+                      "createdAt": "2025-04-21T10:47:29.941Z"
+                    }
+                  ],
+                  "verifiedStatus": "valid",
+                  "trustedVerifierStatus": "none"
+                }
+              }
+            ],
+            "associatedRefs": [
+              {
+                "$type": "com.atproto.repo.strongRef",
+                "cid": "bafyreicg42vz772dayvfc3hvdnd6xmjw7dr25wvkmvgp5gorglv4samlvy",
+                "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.document/3n3muqkl5d624"
+              },
+              {
+                "$type": "com.atproto.repo.strongRef",
+                "cid": "bafyreifovmxsz426z7hcg2zwspz2evlzazkey4rbwiyrf5vn63gidt4i7e",
+                "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/site.standard.publication/3memeaezix223"
+              }
+            ]
+          },
+          "$type": "app.bsky.embed.external#view"
+        },
+        "bookmarkCount": 22,
+        "replyCount": 12,
+        "repostCount": 60,
+        "likeCount": 196,
+        "quoteCount": 18,
+        "indexedAt": "2026-12-01T18:48:06.944Z",
+        "labels": [],
+        "threadgate": {
+          "uri": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.threadgate/3n3mvvswphc2d",
+          "cid": "bafyreibymdqauvufkcxslnniotljpfvjf2mdadh5b3w2xaekak7fr4lx7e",
+          "record": {
+            "$type": "app.bsky.feed.threadgate",
+            "createdAt": "2026-12-01T20:51:01.714Z",
+            "hiddenReplies": [
+              "at://did:plc:h5vunhpdak2zf7mwswzfbt37/app.bsky.feed.post/3n3mwcbfazs2i",
+              "at://did:plc:xazqe2kq4fkqwpnkbykk63we/app.bsky.feed.post/3n3mx4oqpjc2d",
+              "at://did:plc:vppqbe3klmxrvhdk2zcz5k3b/app.bsky.feed.post/3n3myvbj2bc2c",
+              "at://did:plc:pjww3lv3ogt2fvnavri27xgm/app.bsky.feed.post/3n3mxfvd6y222",
+              "at://did:plc:4c6klgvmd4btkz3rzd4daaoq/app.bsky.feed.post/3n3n4lze2ck2h"
+            ],
+            "post": "at://did:plc:ewvi7nxzyoun6zhxrhs64oiz/app.bsky.feed.post/3n3mvvswphc2d"
+          },
+          "lists": []
+        }
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ewvi7nxzyoun6zhxrhs64oiz/bafkreiaihtwfr2d6mjfb6drzaze2gubqtst4ymiwxowqfxpsqxpnz2t33u": "assets/f060a6f89d7e3444b3232bd45ed3007cf0bd558de135cd384a3420a283b32eec.webp"
+  }
+}

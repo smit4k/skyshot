@@ -1,0 +1,106 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/app.bsky.feed.post/3lxhowouil22q",
+        "cid": "bafyreidjmoyyrfoda2e4islkptsle7zkqvpuvft3eje76cfh6f4exwnfb4",
+        "author": {
+          "did": "did:plc:fs7hvuk7ov4lsfkpc2gbd7xp",
+          "handle": "kevincollier.bsky.social",
+          "displayName": "Kevin Collier ",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreiemsralswwfuky64lv2rfzlvvov7mf47fsjrnm25nzn5n7riep2vq",
+          "associated": {
+            "chat": {
+              "allowIncoming": "following"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2023-05-16T18:04:33.882Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:wmho6q2uiyktkam3jsvrms3s",
+                "issuerDisplayName": "NBC News",
+                "issuerHandle": "nbcnews.com",
+                "uri": "at://did:plc:wmho6q2uiyktkam3jsvrms3s/app.bsky.graph.verification/3lprngktt5c2p",
+                "isValid": true,
+                "createdAt": "2025-05-22T17:31:11.827Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2025-08-28T13:53:02.356Z",
+          "embed": {
+            "$type": "app.bsky.embed.recordWithMedia",
+            "media": {
+              "$type": "app.bsky.embed.external",
+              "external": {
+                "description": "A study found that people whose Social Security numbers are leaked through data breaches are far likelier to be targeted by identity thieves.",
+                "thumb": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreihglqm4rkioljgkjkzhrtuc5bwszxpgmj457wemdtim3tx3yofuqy"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 607534
+                },
+                "title": "Social Security number leaked? Chances are, a criminal is already trying to use it",
+                "uri": "https://www.nbcnews.com/tech/security/security-numbers-leaked-personal-data-puts-people-high-risk-identity-rcna221452"
+              }
+            },
+            "record": {
+              "$type": "app.bsky.embed.record",
+              "record": {
+                "cid": "bafyreigxkwhg7wcps6jacbe76muraduthp42zgta6ybogqpiwoydmtjq7m",
+                "uri": "at://did:plc:bd4jsw5jphamhymzjrvjj23u/app.bsky.feed.post/3lxhnvrkirk22"
+              }
+            }
+          },
+          "langs": [
+            "en"
+          ],
+          "text": "Also, we have data now showing that being in a data breach really does increase your chance of being a victim of identity theft, even if you never slip up and leak or accidentally authorize something you shouldn't."
+        },
+        "embed": {
+          "media": {
+            "external": {
+              "uri": "https://www.nbcnews.com/tech/security/security-numbers-leaked-personal-data-puts-people-high-risk-identity-rcna221452",
+              "title": "Social Security number leaked? Chances are, a criminal is already trying to use it",
+              "description": "A study found that people whose Social Security numbers are leaked through data breaches are far likelier to be targeted by identity thieves.",
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreihglqm4rkioljgkjkzhrtuc5bwszxpgmj457wemdtim3tx3yofuqy"
+            },
+            "$type": "app.bsky.embed.external#view"
+          },
+          "record": {
+            "record": {
+              "uri": "at://did:plc:bd4jsw5jphamhymzjrvjj23u/app.bsky.feed.post/3lxhnvrkirk22",
+              "notFound": true,
+              "$type": "app.bsky.embed.record#viewNotFound"
+            },
+            "$type": "app.bsky.embed.record#view"
+          },
+          "$type": "app.bsky.embed.recordWithMedia#view"
+        },
+        "bookmarkCount": 0,
+        "replyCount": 0,
+        "repostCount": 14,
+        "likeCount": 43,
+        "quoteCount": 1,
+        "indexedAt": "2025-08-28T13:53:05.819Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreiemsralswwfuky64lv2rfzlvvov7mf47fsjrnm25nzn5n7riep2vq": "assets/5d970284542a42cb98631248eb2c0fca3cd30a2c8a84fbb9a236c436a80a68b7.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:fs7hvuk7ov4lsfkpc2gbd7xp/bafkreihglqm4rkioljgkjkzhrtuc5bwszxpgmj457wemdtim3tx3yofuqy": "assets/28f70c22b23054b83e45f2cf9818f8d63e4ab696d924a74125decee45964418f.webp"
+  }
+}

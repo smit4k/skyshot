@@ -1,0 +1,53 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:h4nlizncnhhcq7mwpz3uuvzk/app.bsky.feed.post/3n37b2auidu25",
+        "cid": "bafyreible4xzpbj4eatsvd6cxcxvwcwxpy2ebuc6aq6pbmgey6xn2jf5o4",
+        "author": {
+          "did": "did:plc:h4nlizncnhhcq7mwpz3uuvzk",
+          "handle": "zed.dev",
+          "displayName": "Zed",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:h4nlizncnhhcq7mwpz3uuvzk/bafkreie2fu2rmu2lkdhwbboycmifdm5ybax6hqik4fkqqqdensielmwile",
+          "associated": {
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2023-04-17T16:57:59.628Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3msvvlhpt3e22",
+                "isValid": true,
+                "createdAt": "2026-08-12T19:49:31.982Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-26T08:30:10.176Z",
+          "text": "Hello hello! We're heading to Berlin for our final meetup of the year! Tom Houlé will give a talk on Delta, the data model that powers it and how it’s a better foundation for version control and collaboration between humans and agents.\n\nLink to RSVP in thread."
+        },
+        "bookmarkCount": 0,
+        "replyCount": 1,
+        "repostCount": 0,
+        "likeCount": 18,
+        "quoteCount": 0,
+        "indexedAt": "2026-11-26T08:30:10.449Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:h4nlizncnhhcq7mwpz3uuvzk/bafkreie2fu2rmu2lkdhwbboycmifdm5ybax6hqik4fkqqqdensielmwile": "assets/5de9714e285587cee087e0e878659fcc8a0c1dbe75d5af260da171ddbc2ce0a9.webp"
+  }
+}

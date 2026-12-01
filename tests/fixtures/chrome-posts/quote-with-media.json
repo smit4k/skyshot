@@ -1,0 +1,238 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ry3hbexak5ytsum7aazhpkbv/app.bsky.feed.post/3n2aevcansk23",
+        "cid": "bafyreihsmlhtrdm53u36m2opbebvkrqiqtev4kve44lb6iaukiooyxwlau",
+        "author": {
+          "did": "did:plc:ry3hbexak5ytsum7aazhpkbv",
+          "handle": "jp.bsky.app",
+          "displayName": "Bluesky日本語（公式）",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+          "associated": {
+            "chat": {
+              "allowIncoming": "all",
+              "allowGroupInvites": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2026-03-31T23:39:06.356Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mikg6mqywn2r",
+                "isValid": true,
+                "createdAt": "2026-04-03T00:02:41.492Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-14T01:46:26.947Z",
+          "embed": {
+            "$type": "app.bsky.embed.recordWithMedia",
+            "media": {
+              "$type": "app.bsky.embed.external",
+              "external": {
+                "description": "Blueskyを便利に使うツールやATプロトコルを活用したサービスなど、あなたのアイディアを形にしてみませんか。「作る人」の裾野を広げるため、初参加、エンジニア以外の方も特に歓迎します！\n\n参考: 前回の表彰式の模様をYouTubeで公開しています→ https://www.youtube.com/watch?v=vluubpAWN90&t=3289s\n\n## 🗓️ イベント詳細\n\n* 日時:",
+                "thumb": {
+                  "$type": "blob",
+                  "ref": {
+                    "$link": "bafkreib2hv4r5wneas7mdnfbpmjdg7dd32et6c6oqeauyce67p5rzu776m"
+                  },
+                  "mimeType": "image/jpeg",
+                  "size": 177759
+                },
+                "title": "Bluesky Hackathon in Tokyo vol.2",
+                "uri": "https://events.kojira.io/events/0c03b127-c47f-42bd-8463-1440a2f75613"
+              }
+            },
+            "record": {
+              "$type": "app.bsky.embed.record",
+              "record": {
+                "cid": "bafyreicldcqj776hvmtcsduldi5me4ewnppyz4dqoy7wfjkjbkkiig5fsa",
+                "uri": "at://did:plc:rpwpuzu2yyiuufm3232d7pm5/app.bsky.feed.post/3n2adcqqasc2h"
+              }
+            }
+          },
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://events.kojira.io/e/b49ed853"
+                }
+              ],
+              "index": {
+                "byteEnd": 188,
+                "byteStart": 161
+              }
+            }
+          ],
+          "langs": [
+            "ja"
+          ],
+          "text": "今日のBlueskyハッカソンに参加される皆さんへのご案内です。\n11:30開場、12時スタートになります。お待ちしています🙌\nevents.kojira.io/e/b49ed853"
+        },
+        "embed": {
+          "media": {
+            "external": {
+              "uri": "https://events.kojira.io/events/0c03b127-c47f-42bd-8463-1440a2f75613",
+              "title": "Bluesky Hackathon in Tokyo vol.2",
+              "description": "Blueskyを便利に使うツールやATプロトコルを活用したサービスなど、あなたのアイディアを形にしてみませんか。「作る人」の裾野を広げるため、初参加、エンジニア以外の方も特に歓迎します！\n\n参考: 前回の表彰式の模様をYouTubeで公開しています→ https://www.youtube.com/watch?v=vluubpAWN90&t=3289s\n\n## 🗓️ イベント詳細\n\n* 日時:",
+              "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreib2hv4r5wneas7mdnfbpmjdg7dd32et6c6oqeauyce67p5rzu776m"
+            },
+            "$type": "app.bsky.embed.external#view"
+          },
+          "record": {
+            "record": {
+              "uri": "at://did:plc:rpwpuzu2yyiuufm3232d7pm5/app.bsky.feed.post/3n2adcqqasc2h",
+              "cid": "bafyreicldcqj776hvmtcsduldi5me4ewnppyz4dqoy7wfjkjbkkiig5fsa",
+              "author": {
+                "did": "did:plc:rpwpuzu2yyiuufm3232d7pm5",
+                "handle": "shino3.net",
+                "displayName": "Shino3（しのさん）",
+                "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreif24lymf7crep2yhgfujpkt3ijvsch6y6ghynu76uyk3ith2l6g7m",
+                "associated": {
+                  "chat": {
+                    "allowIncoming": "following"
+                  },
+                  "activitySubscription": {
+                    "allowSubscriptions": "followers"
+                  }
+                },
+                "labels": [],
+                "createdAt": "2023-03-03T07:34:48.624Z"
+              },
+              "value": {
+                "$type": "app.bsky.feed.post",
+                "createdAt": "2026-11-14T01:18:10.856Z",
+                "embed": {
+                  "$type": "app.bsky.embed.images",
+                  "images": [
+                    {
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      },
+                      "image": {
+                        "$type": "blob",
+                        "ref": {
+                          "$link": "bafkreidhjiqsydpyzup4uigrkbsvwcjawbwfd5edil6wb75opvjwvvm5im"
+                        },
+                        "mimeType": "image/jpeg",
+                        "size": 1986752
+                      }
+                    },
+                    {
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      },
+                      "image": {
+                        "$type": "blob",
+                        "ref": {
+                          "$link": "bafkreifuce3h7w4tkaiteo6io4kjcaho7gqcjdkh47gbaqgdcfqaihiipi"
+                        },
+                        "mimeType": "image/jpeg",
+                        "size": 1880151
+                      }
+                    },
+                    {
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      },
+                      "image": {
+                        "$type": "blob",
+                        "ref": {
+                          "$link": "bafkreidhhmym5qsoiyo5ptrfjsspxzaqz25zivzjybrghzo2erjzqckhgq"
+                        },
+                        "mimeType": "image/jpeg",
+                        "size": 1925710
+                      }
+                    }
+                  ]
+                },
+                "langs": [
+                  "ja"
+                ],
+                "text": "今日のBluesky Hackathon in Tokyo vol.2会場までの経路です。\n\n正面の階段を登り、2階の入口から入ります。\n右手側に ROOM A, ROOM Bと記載があるので、ROOM Aの方に向かいます。\n奥のドア開けたところが会場です。"
+              },
+              "labels": [],
+              "likeCount": 14,
+              "replyCount": 0,
+              "repostCount": 7,
+              "quoteCount": 1,
+              "indexedAt": "2026-11-14T01:18:34.287Z",
+              "embeds": [
+                {
+                  "images": [
+                    {
+                      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhjiqsydpyzup4uigrkbsvwcjawbwfd5edil6wb75opvjwvvm5im",
+                      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhjiqsydpyzup4uigrkbsvwcjawbwfd5edil6wb75opvjwvvm5im",
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      }
+                    },
+                    {
+                      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreifuce3h7w4tkaiteo6io4kjcaho7gqcjdkh47gbaqgdcfqaihiipi",
+                      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreifuce3h7w4tkaiteo6io4kjcaho7gqcjdkh47gbaqgdcfqaihiipi",
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      }
+                    },
+                    {
+                      "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhhmym5qsoiyo5ptrfjsspxzaqz25zivzjybrghzo2erjzqckhgq",
+                      "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhhmym5qsoiyo5ptrfjsspxzaqz25zivzjybrghzo2erjzqckhgq",
+                      "alt": "",
+                      "aspectRatio": {
+                        "height": 4000,
+                        "width": 3000
+                      }
+                    }
+                  ],
+                  "$type": "app.bsky.embed.images#view"
+                }
+              ],
+              "$type": "app.bsky.embed.record#viewRecord"
+            }
+          },
+          "$type": "app.bsky.embed.recordWithMedia#view"
+        },
+        "bookmarkCount": 8,
+        "replyCount": 0,
+        "repostCount": 26,
+        "likeCount": 111,
+        "quoteCount": 2,
+        "indexedAt": "2026-11-14T01:46:29.981Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i": "assets/398f551f5e30471a2bd737746654fdd4f4d1d3bf044afbed551a7251f8b12efa.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreib2hv4r5wneas7mdnfbpmjdg7dd32et6c6oqeauyce67p5rzu776m": "assets/0a2f44c1f6b202b9d003738bc2609d29e405093896103790d06ed18a42bae051.webp",
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreif24lymf7crep2yhgfujpkt3ijvsch6y6ghynu76uyk3ith2l6g7m": "assets/1ab27896cda510f00c11bd649e9e58d91a94cfcab05df86e6c789882279da4ac.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhjiqsydpyzup4uigrkbsvwcjawbwfd5edil6wb75opvjwvvm5im": "assets/6d2f47c3dbc70f1d9627fafae1d2a3f92a84b974e9b77f7a05070f26afa0f799.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreifuce3h7w4tkaiteo6io4kjcaho7gqcjdkh47gbaqgdcfqaihiipi": "assets/7a551929f73253bcf2e2fe78c67c4d0814b4d68e222575ab7a8cc2a71b8f01b2.webp",
+    "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:rpwpuzu2yyiuufm3232d7pm5/bafkreidhhmym5qsoiyo5ptrfjsspxzaqz25zivzjybrghzo2erjzqckhgq": "assets/616745cded077e34faf183a684c5d797ae81d6c381d7084a92a045cade5db709.webp"
+  }
+}

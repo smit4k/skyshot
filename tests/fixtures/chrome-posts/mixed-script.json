@@ -1,0 +1,196 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ry3hbexak5ytsum7aazhpkbv/app.bsky.feed.post/3n2ztvxrfcc24",
+        "cid": "bafyreihl4byfznkahc7cgthi5au33xvqadu3cbzi5uyx6iptvmftdjsdsy",
+        "author": {
+          "did": "did:plc:ry3hbexak5ytsum7aazhpkbv",
+          "handle": "jp.bsky.app",
+          "displayName": "Bluesky日本語（公式）",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+          "associated": {
+            "chat": {
+              "allowIncoming": "all",
+              "allowGroupInvites": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2026-03-31T23:39:06.356Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mikg6mqywn2r",
+                "isValid": true,
+                "createdAt": "2026-04-03T00:02:41.492Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-11-24T04:51:49.110Z",
+          "facets": [
+            {
+              "features": [
+                {
+                  "$type": "app.bsky.richtext.facet#link",
+                  "uri": "https://support.zoom.com/hc/ja/article?id=zm_kb&sysparm_article=KB0066455"
+                }
+              ],
+              "index": {
+                "byteEnd": 402,
+                "byteStart": 370
+              }
+            }
+          ],
+          "langs": [
+            "en"
+          ],
+          "reply": {
+            "parent": {
+              "cid": "bafyreiaofjabsdjlvgzu5cbe2oyaj2byqc7klyx5phhpxivl3qmrzvewjm",
+              "uri": "at://did:plc:36agsi6tcfejfaawwugyb6xj/app.bsky.feed.post/3n2xxzlneys2f"
+            },
+            "root": {
+              "cid": "bafyreiaofjabsdjlvgzu5cbe2oyaj2byqc7klyx5phhpxivl3qmrzvewjm",
+              "uri": "at://did:plc:36agsi6tcfejfaawwugyb6xj/app.bsky.feed.post/3n2xxzlneys2f"
+            }
+          },
+          "text": "「三人称」は文法上の分類を指す言葉で、この欄に入るのは she/her などの語そのものであることから、「代名詞」（人称代名詞）とするのが適切と考えています。日本語の他サービスや報道でも、この文脈では「代名詞」「人称代名詞」と訳されることが多いようです。\n\n例:\nsupport.zoom.com/hc/ja/articl...\n\nYouTube / Discord / GitHub / Microsoft Teams / Slack などでも「代名詞」という翻訳が採用されています。\n\nご提案ありがとうございました。今後もなにかお気づきの点がありましたらお知らせください。"
+        },
+        "bookmarkCount": 0,
+        "replyCount": 1,
+        "repostCount": 0,
+        "likeCount": 2,
+        "quoteCount": 0,
+        "indexedAt": "2026-11-24T04:51:50.348Z",
+        "labels": []
+      },
+      "parent": {
+        "$type": "app.bsky.feed.defs#threadViewPost",
+        "post": {
+          "uri": "at://did:plc:36agsi6tcfejfaawwugyb6xj/app.bsky.feed.post/3n2xxzlneys2f",
+          "cid": "bafyreiaofjabsdjlvgzu5cbe2oyaj2byqc7klyx5phhpxivl3qmrzvewjm",
+          "author": {
+            "did": "did:plc:36agsi6tcfejfaawwugyb6xj",
+            "handle": "aihal-breeze.bsky.social",
+            "displayName": "𝓐𝓲𝓱𝓪𝓵 団長(はまかぜの旅団)公式",
+            "pronouns": "Aihal Breeze he/him",
+            "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:36agsi6tcfejfaawwugyb6xj/bafkreicb52lgxl2as5c2rdwuujgzxukdjunrufmkvx5pxxq3d2vov4jfoi",
+            "associated": {
+              "chat": {
+                "allowIncoming": "all"
+              },
+              "activitySubscription": {
+                "allowSubscriptions": "followers"
+              }
+            },
+            "labels": [],
+            "createdAt": "2024-02-07T09:46:43.251Z"
+          },
+          "record": {
+            "$type": "app.bsky.feed.post",
+            "createdAt": "2026-11-23T11:00:06.102Z",
+            "embed": {
+              "$type": "app.bsky.embed.images",
+              "images": [
+                {
+                  "alt": "",
+                  "aspectRatio": {
+                    "height": 390,
+                    "width": 541
+                  },
+                  "image": {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreichmfk2jy2h7lyudjhkcv4leyoto6hn7ucs4rds64kjbppymqcuue"
+                    },
+                    "mimeType": "image/jpeg",
+                    "size": 64671
+                  }
+                },
+                {
+                  "alt": "",
+                  "aspectRatio": {
+                    "height": 443,
+                    "width": 695
+                  },
+                  "image": {
+                    "$type": "blob",
+                    "ref": {
+                      "$link": "bafkreigrju52kxiowq55p2ez7p34l3qd32ttef2ufuyoqitug3yxmkt3ke"
+                    },
+                    "mimeType": "image/jpeg",
+                    "size": 34629
+                  }
+                }
+              ]
+            },
+            "facets": [
+              {
+                "$type": "app.bsky.richtext.facet",
+                "features": [
+                  {
+                    "$type": "app.bsky.richtext.facet#mention",
+                    "did": "did:plc:ry3hbexak5ytsum7aazhpkbv"
+                  }
+                ],
+                "index": {
+                  "byteEnd": 12,
+                  "byteStart": 0
+                }
+              }
+            ],
+            "langs": [
+              "ja"
+            ],
+            "text": "@jp.bsky.app \n・ローカライズについての提案。\n\n「Pronouns」\n\nPronounsの辞書的な意味よりも使われる文脈としては「三人称」ではないでしょうか。"
+          },
+          "embed": {
+            "images": [
+              {
+                "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:36agsi6tcfejfaawwugyb6xj/bafkreichmfk2jy2h7lyudjhkcv4leyoto6hn7ucs4rds64kjbppymqcuue",
+                "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:36agsi6tcfejfaawwugyb6xj/bafkreichmfk2jy2h7lyudjhkcv4leyoto6hn7ucs4rds64kjbppymqcuue",
+                "alt": "",
+                "aspectRatio": {
+                  "height": 390,
+                  "width": 541
+                }
+              },
+              {
+                "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:36agsi6tcfejfaawwugyb6xj/bafkreigrju52kxiowq55p2ez7p34l3qd32ttef2ufuyoqitug3yxmkt3ke",
+                "fullsize": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:36agsi6tcfejfaawwugyb6xj/bafkreigrju52kxiowq55p2ez7p34l3qd32ttef2ufuyoqitug3yxmkt3ke",
+                "alt": "",
+                "aspectRatio": {
+                  "height": 443,
+                  "width": 695
+                }
+              }
+            ],
+            "$type": "app.bsky.embed.images#view"
+          },
+          "bookmarkCount": 0,
+          "replyCount": 2,
+          "repostCount": 0,
+          "likeCount": 1,
+          "quoteCount": 0,
+          "indexedAt": "2026-11-23T11:00:14.847Z",
+          "labels": []
+        }
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i": "assets/398f551f5e30471a2bd737746654fdd4f4d1d3bf044afbed551a7251f8b12efa.webp"
+  }
+}

@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Skyshot full post Chrome oracle</title>
+<script>globalThis.oracleDone = new Promise((resolve, reject) => { globalThis.done = resolve; globalThis.fail = reject; });</script>
+<script type="module">
+import { checkPosts } from './chrome-posts.mjs';
+checkPosts().then(globalThis.done, error => globalThis.fail(String(error.stack ?? error)));
+</script>

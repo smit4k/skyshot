@@ -226,6 +226,8 @@ pub(crate) struct Scene {
     pub background: u32,
     pub height: f32,
     pub items: Vec<Item>,
+    #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+    pub post_body: Option<(usize, f32)>,
 }
 
 impl Scene {

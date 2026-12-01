@@ -1,0 +1,152 @@
+{
+  "post": {
+    "thread": {
+      "$type": "app.bsky.feed.defs#threadViewPost",
+      "post": {
+        "uri": "at://did:plc:ry3hbexak5ytsum7aazhpkbv/app.bsky.feed.post/3mp5ngjt3dc2q",
+        "cid": "bafyreie73fa6xmeas3h4zzvlgd3gyd3tmbt5yrxydcq7tp5a5avif3e7vm",
+        "author": {
+          "did": "did:plc:ry3hbexak5ytsum7aazhpkbv",
+          "handle": "jp.bsky.app",
+          "displayName": "Bluesky日本語（公式）",
+          "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i",
+          "associated": {
+            "chat": {
+              "allowIncoming": "all",
+              "allowGroupInvites": "none"
+            },
+            "activitySubscription": {
+              "allowSubscriptions": "followers"
+            }
+          },
+          "labels": [],
+          "createdAt": "2026-03-31T23:39:06.356Z",
+          "verification": {
+            "verifications": [
+              {
+                "issuer": "did:plc:z72i7hdynmk6r22z27h6tvur",
+                "issuerDisplayName": "Bluesky",
+                "issuerHandle": "bsky.app",
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.verification/3mikg6mqywn2r",
+                "isValid": true,
+                "createdAt": "2026-04-03T00:02:41.492Z"
+              }
+            ],
+            "verifiedStatus": "valid",
+            "trustedVerifierStatus": "none"
+          }
+        },
+        "record": {
+          "$type": "app.bsky.feed.post",
+          "createdAt": "2026-06-26T00:04:08.138Z",
+          "embed": {
+            "$type": "app.bsky.embed.record",
+            "record": {
+              "cid": "bafyreigt75pq44wdjah55kskeer6ztrrlxo5ey6axvlnxlxmvwd6dcqx2a",
+              "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mp54n7zccc2j"
+            }
+          },
+          "langs": [
+            "ja"
+          ],
+          "text": "Blueskyは2023年2月、招待制のプラットフォームとして始まりました。\n2026年6月現在、ユーザー数は4,500万人に。\nちなみにこれは、アルゼンチンの人口とほぼ同じ規模です。\n\nここまで一緒に歩んでくださって、ありがとうございます。💙\n\n次の4,500万アカウントに向けてこれからも進んでいきます。"
+        },
+        "embed": {
+          "record": {
+            "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3mp54n7zccc2j",
+            "cid": "bafyreigt75pq44wdjah55kskeer6ztrrlxo5ey6axvlnxlxmvwd6dcqx2a",
+            "author": {
+              "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+              "handle": "bsky.app",
+              "displayName": "Bluesky",
+              "avatar": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+              "associated": {
+                "chat": {
+                  "allowIncoming": "none"
+                },
+                "activitySubscription": {
+                  "allowSubscriptions": "followers"
+                }
+              },
+              "labels": [],
+              "createdAt": "2023-04-12T04:53:57.057Z",
+              "verification": {
+                "verifications": [],
+                "verifiedStatus": "none",
+                "trustedVerifierStatus": "valid"
+              },
+              "status": {
+                "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.actor.status/self",
+                "cid": "bafyreihkojqw7p22odgjcbzjh5sh4vrntow24sd4nvntpqnddrd5pqma44",
+                "record": {
+                  "$type": "app.bsky.actor.status",
+                  "createdAt": "2026-10-20T16:00:37.680Z",
+                  "durationMinutes": 60,
+                  "embed": {
+                    "$type": "app.bsky.embed.external",
+                    "external": {
+                      "$type": "app.bsky.embed.external#external",
+                      "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+                      "thumb": {
+                        "$type": "blob",
+                        "ref": {
+                          "$link": "bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+                        },
+                        "mimeType": "image/jpeg",
+                        "size": 195438
+                      },
+                      "title": "e.w. niedermeyer is live on Streamplace",
+                      "uri": "https://stream.place/niedermeyer.online"
+                    }
+                  },
+                  "status": "app.bsky.actor.status#live"
+                },
+                "status": "app.bsky.actor.status#live",
+                "embed": {
+                  "external": {
+                    "uri": "https://stream.place/niedermeyer.online",
+                    "title": "e.w. niedermeyer is live on Streamplace",
+                    "description": "Elon Take The Wheel Livestream: Alex Gibney, Director of \"MUSK\"",
+                    "thumb": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreifbiu2m3dnnhmzq4dk6u4227p3xuq3zzqhhzvibhuojnz6unengny"
+                  },
+                  "$type": "app.bsky.embed.external#view"
+                },
+                "labels": [],
+                "expiresAt": "2026-10-20T17:00:37.680Z",
+                "isActive": false
+              }
+            },
+            "value": {
+              "$type": "app.bsky.feed.post",
+              "createdAt": "2026-06-25T19:03:39.125Z",
+              "langs": [
+                "en"
+              ],
+              "text": "Bluesky launched in February 2023 as an invite-only platform.\nAs of June 2026, we have 45 million users.\nFor reference, that's almost the population of Argentina.\n\nThank you for being here with us 💙\nHere’s to the next 45 million accounts."
+            },
+            "labels": [],
+            "likeCount": 30255,
+            "replyCount": 1000,
+            "repostCount": 3565,
+            "quoteCount": 421,
+            "indexedAt": "2026-06-25T19:03:39.565Z",
+            "embeds": [],
+            "$type": "app.bsky.embed.record#viewRecord"
+          },
+          "$type": "app.bsky.embed.record#view"
+        },
+        "bookmarkCount": 39,
+        "replyCount": 9,
+        "repostCount": 1005,
+        "likeCount": 2915,
+        "quoteCount": 25,
+        "indexedAt": "2026-06-26T00:04:08.968Z",
+        "labels": []
+      }
+    }
+  },
+  "assets": {
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:ry3hbexak5ytsum7aazhpkbv/bafkreienc27b7pfsjflwvh645zh7ywb3ruwgshwqziv3ilo5mqsksjnl3i": "assets/398f551f5e30471a2bd737746654fdd4f4d1d3bf044afbed551a7251f8b12efa.webp",
+    "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka": "assets/99995143ac0b6f66933d923bf0efc8ea972f7b8fd8608e7612b2bf8453f28220.webp"
+  }
+}

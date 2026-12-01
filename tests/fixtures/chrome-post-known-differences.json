@@ -1,0 +1,166 @@
+{
+  "text": {
+    "content": 3,
+    "lines": 1,
+    "geometry": {
+      "frame": 0,
+      "body": 0,
+      "image 1": 0
+    },
+    "pixels": 11.5,
+    "warnings": []
+  },
+  "reply": {
+    "content": 22,
+    "lines": 3,
+    "geometry": {
+      "frame": 41,
+      "body": 41,
+      "image 1": 41
+    },
+    "pixels": 26.85,
+    "warnings": []
+  },
+  "image": {
+    "content": 3,
+    "lines": 4,
+    "geometry": {
+      "frame": 0,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 0
+    },
+    "pixels": 7.01,
+    "warnings": []
+  },
+  "grid": {
+    "content": 9,
+    "lines": 0,
+    "geometry": {
+      "frame": 25,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 25,
+      "image 3": 25,
+      "image 4": 25,
+      "image 5": 25
+    },
+    "pixels": 52.24,
+    "warnings": []
+  },
+  "gallery": {
+    "content": 9,
+    "lines": 0,
+    "geometry": {
+      "frame": 13.74,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 31.74,
+      "image 3": 64,
+      "image 4": 200
+    },
+    "pixels": 45.33,
+    "warnings": []
+  },
+  "portrait-video": {
+    "content": 12,
+    "lines": 1,
+    "geometry": {
+      "frame": 0,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 0
+    },
+    "pixels": 27.9,
+    "warnings": []
+  },
+  "link-card": {
+    "content": 43,
+    "lines": 0,
+    "geometry": {
+      "frame": 59,
+      "body": 0,
+      "image 1": 0
+    },
+    "pixels": 25.49,
+    "warnings": []
+  },
+  "quote": {
+    "content": 13,
+    "lines": 2,
+    "geometry": {
+      "frame": 69,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 25.5
+    },
+    "pixels": 22.53,
+    "warnings": []
+  },
+  "quote-with-media": {
+    "content": 144,
+    "lines": 0,
+    "geometry": {
+      "frame": 349.57,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 26,
+      "image 3": 16,
+      "image 4": 165,
+      "image 5": 165,
+      "image 6": 165
+    },
+    "pixels": 61.39,
+    "warnings": [
+      {
+        "code": "unsupportedEmbed",
+        "detail": ""
+      }
+    ]
+  },
+  "quote-unavailable": {
+    "content": 1,
+    "lines": 0,
+    "geometry": {
+      "frame": 14.57,
+      "body": 0,
+      "image 1": 0,
+      "image 2": 2
+    },
+    "pixels": 18.93,
+    "warnings": []
+  },
+  "logged-out-quote": {
+    "content": 37,
+    "lines": 0,
+    "geometry": {
+      "frame": 55,
+      "body": 0,
+      "image 1": 0
+    },
+    "pixels": 25.61,
+    "warnings": []
+  },
+  "mixed-script": {
+    "content": 35,
+    "lines": 6,
+    "geometry": {
+      "frame": 41,
+      "body": 41,
+      "image 1": 41
+    },
+    "pixels": 26.37,
+    "warnings": []
+  },
+  "narrow-links": {
+    "content": 43,
+    "lines": 2,
+    "geometry": {
+      "frame": 54,
+      "body": 0,
+      "image 1": 0
+    },
+    "pixels": 25.22,
+    "warnings": []
+  }
+}

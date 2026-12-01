@@ -248,6 +248,15 @@ impl WasmRenderer {
 
 #[cfg(feature = "verify")]
 fn scene_report(scene: crate::draw::Scene) -> Result<JsValue, JsValue> {
+    let body = scene.post_body.and_then(|(i, width)| {
+        let crate::draw::Item::Text { block, x, y } = scene.items.get(i)? else {
+            return None;
+        };
+        Some(serde_json::json!({
+            "box": { "x": x, "y": y, "w": width, "h": block.height },
+            "block": block.report(),
+        }))
+    });
     let text = scene
         .items
         .iter()
@@ -259,15 +268,15 @@ fn scene_report(scene: crate::draw::Scene) -> Result<JsValue, JsValue> {
         })
         .collect::<Vec<_>>();
     let boxes = scene.items.iter().filter_map(|item| {
-        let (rect, fill) = match item {
-            crate::draw::Item::Box { rect, fill, .. } => (rect, *fill),
-            crate::draw::Item::Image { rect, .. } => (rect, None),
+        let (rect, fill, url) = match item {
+            crate::draw::Item::Box { rect, fill, .. } => (rect, *fill, None),
+            crate::draw::Item::Image { rect, url, .. } => (rect, None, Some(url)),
             _ => return None,
         };
-        Some(serde_json::json!({"x":rect.x(), "y":rect.y(), "w":rect.width(), "h":rect.height(), "fill":fill}))
+        Some(serde_json::json!({"x":rect.x(), "y":rect.y(), "w":rect.width(), "h":rect.height(), "fill":fill, "url":url}))
     }).collect::<Vec<_>>();
     serde::Serialize::serialize(
-        &serde_json::json!({ "height": scene.height, "text": text, "boxes": boxes }),
+        &serde_json::json!({ "height": scene.height, "text": text, "boxes": boxes, "body": body }),
         &serde_wasm_bindgen::Serializer::json_compatible(),
     )
     .map_err(js_error)

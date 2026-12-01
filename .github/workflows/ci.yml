@@ -47,12 +47,15 @@ jobs:
       - run: npm run test:site
       - run: npm run bench
       - run: SKYSHOT_VERIFY=1 sh scripts/build-wasm.sh
+      - run: npm run test:chrome:posts
       - run: npm run test:chrome
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: chrome-report
-          path: target/chrome-report.json
+          path: |
+            target/chrome-report.json
+            target/chrome-post-report.json
       - uses: actions/upload-artifact@v4
         with:
           name: wasm
