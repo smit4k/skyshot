@@ -1,32 +1,56 @@
 #![forbid(unsafe_code)]
 
+mod terminal;
+
 use std::{
     collections::BTreeMap,
     fs::{self, File},
-    io::{self, Read, Write},
+    io::{self, Read},
     path::{Path, PathBuf},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use reqwest::{Url, blocking::Client, redirect::Policy};
+use reqwest::{
+    StatusCode, Url,
+    blocking::{Client, Response},
+    redirect::Policy,
+};
 use serde::Deserialize;
 use skyshot::{
-    ProfileInput, ProfileLayout, ProfileRenderOptions, RenderInput, RenderOptions, RenderResult,
-    Renderer, Theme, post_lookup, profile_url, trusted_media_url,
+    ProfileInput, ProfileLayout, ProfileRenderOptions, RenderError, RenderInput, RenderOptions,
+    RenderResult, Renderer, Theme, post_lookup, profile_url, trusted_media_url,
 };
 
 const MAX_JSON: usize = 2 * 1024 * 1024;
 const MAX_IMAGE: usize = 8 * 1024 * 1024;
 const ASSET_BUDGET: usize = 32 * 1024 * 1024;
+const POST_PNG: &str = "post.png";
+const PROFILE_PNG: &str = "profile.png";
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[derive(Parser)]
-#[command(version, about)]
+#[command(
+    version,
+    about = "Turn a public Bluesky post or profile into a PNG",
+    arg_required_else_help = true,
+    args_conflicts_with_subcommands = true,
+    subcommand_negates_reqs = true,
+    after_help = "Examples\n  skyshot @nasso.dev --theme dim\n  skyshot https://bsky.app/profile/bsky.app/post/3n2ozugncr22j -o post.png"
+)]
 struct Cli {
+    /// Public Bluesky post URL, profile URL, or profile handle.
+    #[arg(value_name = "URL_OR_HANDLE", required = true)]
+    input: Option<String>,
+    /// Color theme for the image.
+    #[arg(long, value_enum, default_value_t = Mode::Light)]
+    theme: Mode,
+    /// Save to this file, or use '-' to write PNG bytes to stdout.
+    #[arg(short, long, value_name = "FILE")]
+    output: Option<PathBuf>,
     #[command(subcommand)]
-    command: Command,
+    command: Option<Command>,
 }
 
 #[derive(Subcommand)]
@@ -35,7 +59,7 @@ enum Command {
     Render {
         #[command(flatten)]
         common: RenderArgs,
-        #[arg(short, long, default_value = "post.png")]
+        #[arg(short, long, default_value = POST_PNG)]
         output: PathBuf,
         #[arg(long, default_value_t = 0)]
         ancestors: usize,
@@ -47,7 +71,7 @@ enum Command {
     RenderProfile {
         #[command(flatten)]
         common: RenderArgs,
-        #[arg(short, long, default_value = "profile.png")]
+        #[arg(short, long, default_value = PROFILE_PNG)]
         output: PathBuf,
         #[arg(long, default_value = "auto", value_parser = ["auto", "mobile", "desktop"])]
         layout: String,
@@ -76,7 +100,7 @@ struct RenderArgs {
 
 impl RenderArgs {
     fn client(&self) -> Result<Option<Client>> {
-        if !(self.input.starts_with("https://") || self.input.starts_with("at://")) {
+        if !is_remote(&self.input) {
             return Ok(None);
         }
         Ok(Some(
@@ -115,8 +139,8 @@ impl RenderArgs {
 #[derive(Clone, Copy, ValueEnum)]
 enum Mode {
     Light,
-    Dark,
     Dim,
+    Dark,
 }
 impl From<Mode> for Theme {
     fn from(value: Mode) -> Self {
@@ -136,13 +160,128 @@ fn main() {
 }
 
 fn run() -> Result<()> {
-    match Cli::parse().command {
+    let cli = Cli::parse();
+    let direct = cli.command.is_none();
+    let explicit_output = cli.output.is_some();
+    let command = match cli.command {
+        Some(command) => command,
+        None => direct_command(cli.input.as_deref(), cli.theme, cli.output)?,
+    };
+    let (rendered, elapsed) = if direct {
+        terminal::generating(|| render(&command))?
+    } else {
+        render(&command)?
+    };
+    for warning in &rendered.warnings {
+        eprintln!("skyshot: {}", serde_json::to_string(warning)?);
+    }
+    let output = match &command {
+        Command::Render { output, .. } | Command::RenderProfile { output, .. } => output,
+    };
+    if direct {
+        terminal::present(&rendered.png, elapsed, output, explicit_output)
+    } else {
+        terminal::write_png(&rendered.png, output)
+    }
+}
+
+fn is_remote(input: &str) -> bool {
+    input.starts_with("https://") || input.starts_with("at://")
+}
+
+fn direct_command(input: Option<&str>, theme: Mode, output: Option<PathBuf>) -> Result<Command> {
+    let invalid_input = "Invalid Bluesky link or handle. Copy a public URL from bsky.app or enter a handle like @nasso.dev.";
+    let input = input.map(str::trim).ok_or(invalid_input)?;
+    let remote = is_remote(input);
+    let defaults = RenderOptions::default();
+    let mut common = RenderArgs {
+        input: input.to_owned(),
+        width: defaults.width,
+        scale: defaults.scale,
+        theme,
+        assets: None,
+        fonts: None,
+    };
+    if remote && let Ok(post) = post_lookup(input) {
+        return Ok(Command::Render {
+            common,
+            output: output.unwrap_or_else(|| png_path(post.actor(), Some(post.record_key()))),
+            ancestors: defaults.ancestors,
+            time_zone: None,
+        });
+    }
+
+    let profile = input.strip_prefix('@').unwrap_or(input);
+    if !remote && profile.contains(':') {
+        return Err(invalid_input.into());
+    }
+    let request = profile_url(profile).map_err(|_| invalid_input)?;
+    if !remote {
+        common.input = format!("https://bsky.app/profile/{profile}");
+    }
+    Ok(Command::RenderProfile {
+        common,
+        output: output.unwrap_or_else(|| {
+            request
+                .query_pairs()
+                .next()
+                .map_or_else(|| PROFILE_PNG.into(), |(_, actor)| png_path(&actor, None))
+        }),
+        layout: "auto".into(),
+        context: None,
+    })
+}
+
+fn png_path(actor: &str, record_key: Option<&str>) -> PathBuf {
+    // Leave room for the extension and a numeric collision suffix.
+    const MAX_STEM: usize = 220;
+    let filename_part = |value: &str, limit| {
+        value
+            .bytes()
+            .take(limit)
+            .map(|byte| {
+                if byte.is_ascii_alphanumeric() || b".-_".contains(&byte) {
+                    char::from(byte)
+                } else {
+                    '-'
+                }
+            })
+            .collect::<String>()
+    };
+    let mut stem = match record_key {
+        Some(key) => format!(
+            "{}-{}",
+            filename_part(actor, MAX_STEM / 2 - 1),
+            filename_part(key, MAX_STEM / 2),
+        ),
+        None => filename_part(actor, MAX_STEM),
+    };
+    // Windows reserves these names even when they have an extension.
+    let basename = stem
+        .split('.')
+        .next()
+        .unwrap_or_default()
+        .to_ascii_uppercase();
+    if matches!(basename.as_str(), "CON" | "PRN" | "AUX" | "NUL")
+        || basename
+            .strip_prefix("COM")
+            .or_else(|| basename.strip_prefix("LPT"))
+            .is_some_and(|suffix| matches!(suffix.as_bytes(), [b'1'..=b'9']))
+    {
+        stem.insert(0, '_');
+    }
+    PathBuf::from(format!("{stem}.png"))
+}
+
+fn render(command: &Command) -> Result<(RenderResult, Duration)> {
+    match command {
         Command::Render {
             common,
-            output,
             ancestors,
             time_zone,
+            ..
         } => {
+            let ancestors = *ancestors;
             if ancestors > 3 {
                 return Err("width must be 280–1000, scale 1–3, and ancestors 0–3".into());
             }
@@ -166,13 +305,14 @@ fn run() -> Result<()> {
                 client.as_ref(),
                 1,
             )?;
-            write_result(common.renderer()?.render(&post, options, &images)?, &output)
+            let mut renderer = common.renderer()?;
+            timed_render(|| renderer.render(&post, options, &images))
         }
         Command::RenderProfile {
             common,
-            output,
             layout,
             context,
+            ..
         } => {
             let options = ProfileRenderOptions {
                 width: common.width,
@@ -204,9 +344,16 @@ fn run() -> Result<()> {
             let mut renderer = common.renderer()?;
             let urls = renderer.profile_asset_urls(&input, options)?;
             let images = collect_assets(urls, common.assets.as_deref(), client.as_ref(), 4)?;
-            write_result(renderer.render_profile(&input, options, &images)?, &output)
+            timed_render(|| renderer.render_profile(&input, options, &images))
         }
     }
+}
+
+fn timed_render(
+    render: impl FnOnce() -> std::result::Result<RenderResult, RenderError>,
+) -> Result<(RenderResult, Duration)> {
+    let started = Instant::now();
+    Ok((render()?, started.elapsed()))
 }
 
 fn parse_profile_input(
@@ -309,18 +456,6 @@ fn collect_assets(
     Ok(images)
 }
 
-fn write_result(rendered: RenderResult, output: &Path) -> Result<()> {
-    for warning in &rendered.warnings {
-        eprintln!("skyshot: {}", serde_json::to_string(warning)?);
-    }
-    if output.as_os_str() == "-" {
-        io::stdout().lock().write_all(&rendered.png)?;
-    } else {
-        fs::write(output, rendered.png)?;
-    }
-    Ok(())
-}
-
 fn local_time_zone() -> chrono_tz::Tz {
     std::env::var("TZ")
         .ok()
@@ -370,9 +505,9 @@ fn read_limit(reader: impl Read, limit: usize) -> Result<Vec<u8>> {
 }
 
 fn fetch(client: &Client, url: Url, limit: usize) -> Result<Vec<u8>> {
-    let response = client.get(url).send()?.error_for_status()?;
+    let response = send_request(client, url)?;
     if !response.status().is_success() {
-        return Err(format!("unexpected HTTP status {}", response.status()).into());
+        return Err(request_status(response.status(), response.url().path()).into());
     }
     if response
         .content_length()
@@ -381,6 +516,39 @@ fn fetch(client: &Client, url: Url, limit: usize) -> Result<Vec<u8>> {
         return Err(format!("response exceeds {limit} bytes").into());
     }
     read_limit(response, limit)
+}
+
+fn send_request(client: &Client, url: Url) -> Result<Response> {
+    client.get(url).send().map_err(|error| {
+        if error.is_timeout() {
+            "Bluesky took too long to respond. Check your connection and try again.".into()
+        } else if error.is_connect() {
+            "Could not connect to Bluesky. Check your internet connection and try again.".into()
+        } else {
+            error.into()
+        }
+    })
+}
+
+fn request_status(status: StatusCode, endpoint: &str) -> String {
+    match (status, endpoint) {
+        (StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND, "/xrpc/app.bsky.actor.getProfile") => {
+            "Bluesky could not find that profile. Open the profile in Bluesky and copy its current link.".into()
+        }
+        (StatusCode::BAD_REQUEST | StatusCode::NOT_FOUND, "/xrpc/com.atproto.identity.resolveHandle") => {
+            "Bluesky could not find that handle. Open the post in Bluesky and copy its current link.".into()
+        }
+        (StatusCode::TOO_MANY_REQUESTS, _) => {
+            "Bluesky is receiving too many requests. Wait a moment and try again.".into()
+        }
+        (status, _) if status.is_server_error() => {
+            format!("Bluesky is temporarily unavailable (HTTP {status}). Try again later.")
+        }
+        (StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN, _) => {
+            "Bluesky denied access. Open the link in Bluesky and check that it is public.".into()
+        }
+        _ => format!("Bluesky returned HTTP {status}. Check the link and try again."),
+    }
 }
 
 fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
@@ -397,7 +565,7 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
         })
         .transpose()?;
     let url = lookup.thread_url(did.as_deref(), ancestors)?;
-    let response = client.get(url).send()?;
+    let response = send_request(client, url)?;
     let status = response.status();
     let bytes = read_limit(response, MAX_JSON)?;
     if status.is_success() {
@@ -410,5 +578,71 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
     {
         return Ok(br#"{"thread":{"$type":"app.bsky.feed.defs#notFoundPost"}}"#.to_vec());
     }
-    Err(format!("Bluesky AppView returned HTTP {status}").into())
+    Err(request_status(status, "/xrpc/app.bsky.feed.getPostThread").into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn direct_urls_choose_the_renderer() {
+        let profile = "https://bsky.app/profile/nasso.dev?ref=/post/example";
+        let post = "https://bsky.app/profile/nasso.dev/post/example/";
+        let cli = Cli::try_parse_from(["skyshot", profile, "--theme", "dim"]).unwrap();
+        let command = direct_command(cli.input.as_deref(), cli.theme, None).unwrap();
+        assert!(
+            matches!(command, Command::RenderProfile { common, output, .. }
+            if matches!(common.theme, Mode::Dim) && output == Path::new("nasso.dev.png"))
+        );
+        assert!(
+            matches!(direct_command(Some(post), Mode::Dark, None).unwrap(),
+            Command::Render { output, .. } if output == Path::new("nasso.dev-example.png"))
+        );
+        assert!(
+            direct_command(
+                Some("https://example.com/profile/nasso.dev"),
+                Mode::Light,
+                None
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn profile_handles_use_the_same_renderer_as_profile_urls() {
+        for input in ["@nasso.dev", "nasso.dev", "  @nasso.dev\n"] {
+            let cli = Cli::try_parse_from(["skyshot", input]).unwrap();
+            let command = direct_command(cli.input.as_deref(), cli.theme, None).unwrap();
+            assert!(matches!(command, Command::RenderProfile { common, .. }
+                if common.input == "https://bsky.app/profile/nasso.dev"));
+        }
+        for input in [
+            "@nasso.dev/post/example",
+            "@https://bsky.app/profile/nasso.dev",
+        ] {
+            assert!(direct_command(Some(input), Mode::Light, None).is_err());
+        }
+    }
+
+    #[test]
+    fn automatic_filenames_are_portable_and_leave_room_for_collision_suffixes() {
+        assert_eq!(
+            png_path("did:plc:abc", Some("abc:~")),
+            Path::new("did-plc-abc-abc--.png")
+        );
+        assert_eq!(png_path("con.example", None), Path::new("_con.example.png"));
+        let actor = "a".repeat(250);
+        let path = png_path(&actor, Some("post123"));
+        assert!(path.to_str().unwrap().ends_with("-post123.png"));
+        assert!(path.as_os_str().len() <= 224);
+    }
+
+    #[test]
+    fn bluesky_error_messages_explain_missing_profiles_and_service_failures() {
+        let endpoint = "/xrpc/app.bsky.actor.getProfile";
+        assert!(request_status(StatusCode::BAD_REQUEST, endpoint).contains("find that profile"));
+        assert!(request_status(StatusCode::TOO_MANY_REQUESTS, endpoint).contains("Wait a moment"));
+        assert!(request_status(StatusCode::BAD_GATEWAY, endpoint).contains("Try again later"));
+    }
 }

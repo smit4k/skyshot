@@ -719,10 +719,9 @@ fn blit_image(dst: &mut Pixmap, tile: &Pixmap, x: i32, y: i32) {
     for row in top..bottom {
         let from = (row - y) as usize * src_stride + (left - x) as usize * 4;
         let to = row as usize * dst_stride + left as usize * 4;
-        for (src, dst) in src[from..from + row_bytes]
-            .chunks_exact(4)
-            .zip(dst[to..to + row_bytes].chunks_exact_mut(4))
-        {
+        let (src_pixels, _) = src[from..from + row_bytes].as_chunks::<4>();
+        let (dst_pixels, _) = dst[to..to + row_bytes].as_chunks_mut::<4>();
+        for (src, dst) in src_pixels.iter().zip(dst_pixels.iter_mut()) {
             match src[3] {
                 255 => dst.copy_from_slice(src),
                 0 => {}

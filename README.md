@@ -4,27 +4,34 @@ Skyshot renders public Bluesky posts and profile headers to PNG. The same Rust r
 
 ## CLI
 
-Build with Rust 1.89 or newer. Use Node 20 or newer to download the pinned emoji and script fallback fonts.
+Install from this repository with Rust 1.89 or newer. The optional font download uses Node 20 or newer.
 
 ```sh
-node scripts/fonts.mjs
-cargo build --release --locked
-target/release/skyshot render 'https://bsky.app/profile/bsky.app/post/3n2ozugncr22j' -o post.png
+cargo install --path . --locked
+skyshot 'https://bsky.app/profile/nasso.dev' --theme dim
+skyshot 'https://bsky.app/profile/bsky.app/post/3n2ozugncr22j'
+skyshot @nasso.dev
 ```
 
-The CLI also accepts a post AT URI, a `PostView` or `getPostThread` JSON file, or JSON on stdin. JSON input renders offline. Use `--assets` with a JSON object mapping URLs to files relative to the manifest.
+Skyshot shows progress while fetching and generating the image. Supported Kitty, iTerm2, and Sixel terminals show an inline preview above the render time and saved path. Skyshot saves the PNG in the current directory with a name based on the profile or post, such as `nasso.dev.png` or `bsky.app-3n2ozugncr22j.png`. It uses a numbered filename if needed. The saved path is clickable in terminals that support hyperlinks.
+
+Use `--theme light|dim|dark` to choose the image theme. Light is the default. Use `-o image.png` to choose a filename or `-o -` to write PNG bytes to stdout. Run `node scripts/fonts.mjs` to download the pinned emoji and script fallback fonts.
+
+### Advanced and offline rendering
+
+The `render` command accepts a post URL, AT URI, `PostView` or `getPostThread` JSON file, or JSON on stdin. JSON input renders offline. Use `--assets` with a JSON object mapping URLs to files relative to the manifest.
 
 ```sh
-target/release/skyshot render tests/fixtures/post.json \
+skyshot render tests/fixtures/post.json \
   --assets tests/fixtures/assets.json --width 390 --scale 2 --theme dim -o post.png
 ```
 
-Options include `--width 280..1000`, `--scale 1..3`, `--theme light|dark|dim`, and `--ancestors 0..3`. Defaults are 600 pixels, 2×, light, and no ancestors. CLI timestamps use the system time zone. Pass `--time-zone America/Detroit` or `--time-zone UTC` to pin it. Date labels use English. `-o -` writes PNG bytes to stdout. Set `SKYSHOT_FONTS` or pass `--fonts` to use a different fallback font directory. Without that directory, the CLI uses the bundled Inter font.
+Options include `--width 280..1000`, `--scale 1..3`, `--theme light|dim|dark`, and `--ancestors 0..3`. Defaults are 600 pixels, 2×, light, and no ancestors. CLI timestamps use the system time zone. Pass `--time-zone America/Detroit` or `--time-zone UTC` to pin it. Date labels use English. `-o -` writes PNG bytes to stdout. Set `SKYSHOT_FONTS` or pass `--fonts` to use a different fallback font directory. Without that directory, the CLI uses the bundled Inter font.
 
 ## Profile headers
 
 ```sh
-target/release/skyshot render-profile 'https://bsky.app/profile/nasso.dev' --theme dark -o profile.png
+skyshot render-profile 'https://bsky.app/profile/nasso.dev' --theme dark -o profile.png
 ```
 
 The image includes the banner, avatar, profile controls, name, badges, handle, pronouns, counts, biography, link pills, and viewer context through the end of the header. Use `--layout auto|mobile|desktop` to select the web layout. Auto uses desktop at 600 CSS pixels and wider. Profile sizes and themes follow the post defaults.
