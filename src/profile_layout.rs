@@ -259,11 +259,10 @@ fn header(
                 .as_deref()
                 .map_or_else(|| Cow::Owned(bio_facets(&p.description)), Cow::Borrowed);
             let spans = rich_spans(&p.description, &facets, colors.link, layout.warnings);
-            let block = layout.text.measure_profile(
-                &spans,
-                inner,
-                style(15.0, 20.0, colors.text, 400, Some(15)),
-            );
+            let block =
+                layout
+                    .text
+                    .measure(&spans, inner, style(15.0, 20.0, colors.text, 400, Some(15)));
             let height = block.height;
             add_text(layout, block, PAD, y);
             y += height;
@@ -962,7 +961,7 @@ fn style(size: f32, spacing: f32, color: u32, weight: u16, lines: Option<usize>)
 fn measure(layout: &mut Layout, text: &str, width: f32, style: TextStyle) -> TextBlock {
     layout
         .text
-        .measure_profile(&[(text.to_owned(), None)], width, style)
+        .measure(&[(text.to_owned(), None)], width, style)
 }
 fn add_text(layout: &mut Layout, block: TextBlock, x: f32, y: f32) {
     layout.items.push(Item::Text { block, x, y });

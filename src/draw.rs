@@ -1,4 +1,5 @@
 use std::{
+    borrow::Cow,
     collections::{BTreeMap, BTreeSet, VecDeque},
     io::Cursor,
 };
@@ -26,7 +27,7 @@ pub(crate) struct TextEngine {
     fonts: FontSystem,
     glyphs: SwashCache,
     primary: String,
-    profile_fonts: bool,
+    optical_fonts: bool,
     images: ImageCache,
 }
 
@@ -73,6 +74,45 @@ pub(crate) struct TextBlock {
 }
 pub(crate) type Span = (String, Option<u32>);
 
+const WORD_JOINER: char = '\u{2060}';
+
+fn fit_url_slashes(text: &str) -> Cow<'_, str> {
+    if !text.contains('/') {
+        return Cow::Borrowed(text);
+    }
+    let mut fitted = String::with_capacity(text.len());
+    for word in text.split_inclusive(char::is_whitespace) {
+        let candidate = word.trim_start_matches(['(', '[', '{', '<', '\'', '"', '“', '‘']);
+        let url = candidate.starts_with("https://")
+            || candidate.starts_with("http://")
+            || candidate.split_once('/').is_some_and(|(host, _)| {
+                let host = host.split(':').next().unwrap_or_default();
+                host.rsplit_once('.').is_some_and(|(name, suffix)| {
+                    name.chars().last().is_some_and(char::is_alphanumeric)
+                        && suffix.chars().count() >= 2
+                        && suffix.chars().all(char::is_alphabetic)
+                })
+            });
+        if url {
+            // shortcut: match Chrome's URL slash wrapping until we can use its general break rules.
+            for (offset, ch) in word.char_indices() {
+                fitted.push(ch);
+                if ch == '/'
+                    && word[offset + 1..]
+                        .chars()
+                        .next()
+                        .is_some_and(|next| !next.is_whitespace())
+                {
+                    fitted.push(WORD_JOINER);
+                }
+            }
+        } else {
+            fitted.push_str(word);
+        }
+    }
+    Cow::Owned(fitted)
+}
+
 impl TextEngine {
     pub fn add_font(&mut self, font: Vec<u8>) -> Result<(), RenderError> {
         let db = self.fonts.db_mut();
@@ -109,48 +149,31 @@ impl TextEngine {
             ),
             glyphs: SwashCache::new(),
             primary,
-            profile_fonts: false,
+            optical_fonts: false,
             images: ImageCache::default(),
         })
     }
 
     pub fn measure(&mut self, spans: &[Span], width: f32, style: TextStyle) -> TextBlock {
-        self.measure_with_family(spans, width, style, None)
-    }
-
-    pub(crate) fn measure_profile(
-        &mut self,
-        spans: &[Span],
-        width: f32,
-        style: TextStyle,
-    ) -> TextBlock {
         let family = match style.size {
-            15.0 => "Skyshot Profile Text",
-            24.3 => "Skyshot Profile Compact",
-            30.0 => "Skyshot Profile Display",
-            _ => return self.measure(spans, width, style),
+            15.0 => Some("Skyshot Profile Text"),
+            16.9 => Some("Skyshot Post Text"),
+            24.3 => Some("Skyshot Profile Compact"),
+            30.0 => Some("Skyshot Profile Display"),
+            _ => None,
         };
-        if !self.profile_fonts {
+        if family.is_some() && !self.optical_fonts {
             let db = self.fonts.db_mut();
             for bytes in [
                 include_bytes!("../fonts/ProfileText.ttf").as_slice(),
+                include_bytes!("../fonts/PostText.ttf").as_slice(),
                 include_bytes!("../fonts/ProfileCompact.ttf").as_slice(),
                 include_bytes!("../fonts/ProfileDisplay.ttf").as_slice(),
             ] {
                 db.load_font_data(bytes.to_vec());
             }
-            self.profile_fonts = true;
+            self.optical_fonts = true;
         }
-        self.measure_with_family(spans, width, style, Some(family))
-    }
-
-    fn measure_with_family(
-        &mut self,
-        spans: &[Span],
-        width: f32,
-        style: TextStyle,
-        family: Option<&str>,
-    ) -> TextBlock {
         let mut buffer = Buffer::new_empty(Metrics::new(style.size, style.spacing));
         let mut features = FontFeatures::new();
         features.disable(FeatureTag::new(b"calt"));
@@ -164,11 +187,19 @@ impl TextEngine {
         if let Some(lines) = style.lines {
             buffer.set_ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(lines)));
         }
+        let adjusted = spans.iter().any(|(text, _)| text.contains('/')).then(|| {
+            spans
+                .iter()
+                .map(|(text, _)| fit_url_slashes(text))
+                .collect::<Vec<_>>()
+        });
         buffer.set_rich_text(
-            spans.iter().map(|(text, color)| {
+            spans.iter().enumerate().map(|(i, (text, color))| {
                 let attrs = attrs.clone();
                 (
-                    text.as_str(),
+                    adjusted
+                        .as_ref()
+                        .map_or(text.as_str(), |values| values[i].as_ref()),
                     color.map_or_else(
                         || attrs.clone(),
                         |color| attrs.clone().color(text_color(color)),
@@ -213,7 +244,7 @@ impl TextBlock {
                 let start = line.glyphs.iter().map(|g| g.start).min().unwrap_or(0);
                 let end = line.glyphs.iter().map(|g| g.end).max().unwrap_or(0);
                 serde_json::json!({
-                    "text": line.text.get(start..end).unwrap_or_default(),
+                    "text": line.text.get(start..end).unwrap_or_default().replace("/\u{2060}", "/"),
                     "width": line.line_w,
                     "rtl": line.rtl,
                 })
@@ -861,6 +892,30 @@ fn image_tile(raster: &image::RgbaImage, size: TileSize) -> Option<Pixmap> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn long_urls_fill_the_line_before_wrapping() {
+        let mut engine = TextEngine::new([]).unwrap();
+        let block = engine.measure(
+            &[("datatracker.ietf.org/meeting/127/...".into(), None)],
+            248.0,
+            TextStyle {
+                size: 16.9,
+                spacing: 22.0,
+                color: 0,
+                weight: 400,
+                lines: None,
+            },
+        );
+        let first = block.buffer.layout_runs().next().unwrap();
+        let end = first.glyphs.last().unwrap().end;
+        assert_eq!(
+            first.text[..end].replace(WORD_JOINER, ""),
+            "datatracker.ietf.org/meeting/12"
+        );
+        assert_eq!(block.buffer.layout_runs().count(), 2);
+        assert_eq!(fit_url_slashes("input/output"), "input/output");
+    }
 
     #[test]
     fn sampler_interpolates_premultiplied_color_and_handles_fit_and_cover() {

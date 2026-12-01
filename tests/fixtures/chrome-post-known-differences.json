@@ -7,30 +7,30 @@
       "body": 0,
       "image 1": 0
     },
-    "pixels": 11.3,
+    "pixels": 5.75,
     "warnings": []
   },
   "reply": {
     "content": 19,
-    "lines": 3,
+    "lines": 0,
     "geometry": {
       "frame": 41,
       "body": 41,
       "image 1": 41
     },
-    "pixels": 27.04,
+    "pixels": 26.98,
     "warnings": []
   },
   "image": {
     "content": 0,
-    "lines": 3,
+    "lines": 0,
     "geometry": {
       "frame": 0,
       "body": 0,
       "image 1": 0,
       "image 2": 0
     },
-    "pixels": 6.92,
+    "pixels": 3.84,
     "warnings": []
   },
   "grid": {
@@ -45,7 +45,7 @@
       "image 4": 25,
       "image 5": 25
     },
-    "pixels": 52.24,
+    "pixels": 52.12,
     "warnings": []
   },
   "gallery": {
@@ -59,7 +59,7 @@
       "image 3": 64,
       "image 4": 200
     },
-    "pixels": 45.33,
+    "pixels": 44.38,
     "warnings": []
   },
   "portrait-video": {
@@ -71,7 +71,7 @@
       "image 1": 0,
       "image 2": 0
     },
-    "pixels": 27.81,
+    "pixels": 24.87,
     "warnings": []
   },
   "link-card": {
@@ -82,7 +82,7 @@
       "body": 0,
       "image 1": 0
     },
-    "pixels": 25.49,
+    "pixels": 22.47,
     "warnings": []
   },
   "quote": {
@@ -94,7 +94,7 @@
       "image 1": 0,
       "image 2": 25.5
     },
-    "pixels": 22.53,
+    "pixels": 22.64,
     "warnings": []
   },
   "quote-with-media": {
@@ -110,7 +110,7 @@
       "image 5": 165,
       "image 6": 165
     },
-    "pixels": 61.39,
+    "pixels": 61.16,
     "warnings": [
       {
         "code": "unsupportedEmbed",
@@ -127,7 +127,7 @@
       "image 1": 0,
       "image 2": 2
     },
-    "pixels": 18.93,
+    "pixels": 16.39,
     "warnings": []
   },
   "logged-out-quote": {
@@ -138,7 +138,7 @@
       "body": 0,
       "image 1": 0
     },
-    "pixels": 25.61,
+    "pixels": 24.75,
     "warnings": []
   },
   "mixed-script": {
@@ -149,18 +149,18 @@
       "body": 41,
       "image 1": 41
     },
-    "pixels": 26.37,
+    "pixels": 26.35,
     "warnings": []
   },
   "narrow-links": {
-    "content": 43,
-    "lines": 2,
+    "content": 39,
+    "lines": 0,
     "geometry": {
       "frame": 54,
       "body": 0,
       "image 1": 0
     },
-    "pixels": 25.22,
+    "pixels": 22.38,
     "warnings": []
   }
 }
