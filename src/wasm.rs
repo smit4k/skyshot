@@ -248,13 +248,14 @@ impl WasmRenderer {
 
 #[cfg(feature = "verify")]
 fn scene_report(scene: crate::draw::Scene) -> Result<JsValue, JsValue> {
-    let body = scene.post_body.and_then(|(i, width)| {
-        let crate::draw::Item::Text { block, x, y } = scene.items.get(i)? else {
+    let body = scene.post_body.and_then(|body| {
+        let crate::draw::Item::Text { block, x, y } = scene.items.get(body.item)? else {
             return None;
         };
         Some(serde_json::json!({
-            "box": { "x": x, "y": y, "w": width, "h": block.height },
+            "box": { "x": x, "y": y, "w": body.width, "h": body.height },
             "block": block.report(),
+            "number": body.number.map(|((index, count), wraps)| serde_json::json!({ "text": format!("{index}/{count}"), "wraps": wraps })),
         }))
     });
     let text = scene
@@ -374,6 +375,15 @@ pub fn thread_url(input: &str, did: Option<String>, ancestors: u32) -> Result<St
     post_lookup(input)
         .map_err(js_error)?
         .thread_url(did.as_deref(), ancestors as usize)
+        .map(Into::into)
+        .map_err(js_error)
+}
+
+#[wasm_bindgen]
+pub fn thread_v2_url(input: &str) -> Result<String, JsValue> {
+    post_lookup(input)
+        .map_err(js_error)?
+        .thread_v2_url(None)
         .map(Into::into)
         .map_err(js_error)
 }

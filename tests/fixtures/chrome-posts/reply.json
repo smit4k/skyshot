@@ -350,9 +350,15 @@
               },
               "lists": []
             }
-          }
-        }
-      }
+          },
+          "opThreadPostIndex": 1,
+          "opThreadPostCount": 3
+        },
+        "opThreadPostIndex": 2,
+        "opThreadPostCount": 3
+      },
+      "opThreadPostIndex": 3,
+      "opThreadPostCount": 3
     }
   },
   "assets": {

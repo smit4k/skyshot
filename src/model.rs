@@ -79,7 +79,7 @@ pub struct RenderInput {
     pub(crate) parents: Vec<Entry>,
 }
 impl RenderInput {
-    /// Accept a PostView or a getPostThread response.
+    /// Accept a PostView, getPostThread response, or getPostThreadV2 response.
     pub fn from_json(json: &str) -> Result<Self, RenderError> {
         if json.len() > MAX_JSON {
             return Err(RenderError::Limit("post JSON"));
@@ -91,6 +91,24 @@ impl RenderInput {
                 parents: vec![],
             });
         };
+        if let Some(rows) = thread.as_array() {
+            let mut selected = None;
+            let mut parents = [None, None, None];
+            for row in rows {
+                match row["depth"].as_i64() {
+                    Some(0) if selected.is_none() => selected = Some(parse_entry(&row["value"])?),
+                    Some(depth @ -3..=-1) => {
+                        parents[(-depth - 1) as usize] = Some(parse_entry(&row["value"])?);
+                    }
+                    Some(0) | None => return Err(RenderError::Input("invalid thread depth")),
+                    _ => {}
+                }
+            }
+            return Ok(Self {
+                selected: selected.ok_or(RenderError::Input("missing thread anchor"))?,
+                parents: parents.into_iter().flatten().collect(),
+            });
+        }
         let mut cursor = thread;
         let mut parents = Vec::new();
         while let Some(parent) = cursor.get("parent").filter(|v| !v.is_null()) {
@@ -123,10 +141,22 @@ impl RenderInput {
 
 fn parse_entry(raw: &Value) -> Result<Entry, RenderError> {
     match kind(raw) {
-        "app.bsky.feed.defs#notFoundPost" => Ok(Entry::Unavailable("Post not found")),
-        "app.bsky.feed.defs#blockedPost" => Ok(Entry::Unavailable("Post blocked")),
-        "app.bsky.feed.defs#threadViewPost" | "" => {
-            Ok(Entry::Post(Box::new(parse_post(&raw["post"])?)))
+        "app.bsky.feed.defs#notFoundPost" | "app.bsky.unspecced.defs#threadItemNotFound" => {
+            Ok(Entry::Unavailable("Post not found"))
+        }
+        "app.bsky.feed.defs#blockedPost" | "app.bsky.unspecced.defs#threadItemBlocked" => {
+            Ok(Entry::Unavailable("Post blocked"))
+        }
+        "app.bsky.unspecced.defs#threadItemNoUnauthenticated" => Ok(Entry::Unavailable(
+            "This post is unavailable to logged-out viewers",
+        )),
+        "app.bsky.feed.defs#threadViewPost" | "app.bsky.unspecced.defs#threadItemPost" | "" => {
+            let mut post = parse_post(&raw["post"])?;
+            post.thread_position = raw["opThreadPostIndex"]
+                .as_u64()
+                .zip(raw["opThreadPostCount"].as_u64())
+                .filter(|&(index, count)| index >= 1 && index <= count);
+            Ok(Entry::Post(Box::new(post)))
         }
         _ => Err(RenderError::Input("unsupported thread item")),
     }
@@ -157,6 +187,8 @@ fn deserialize<T: serde::de::DeserializeOwned>(value: &Value) -> Result<T, serde
 pub(crate) struct Post {
     pub author: Author,
     pub record: Record,
+    #[serde(skip)]
+    pub thread_position: Option<(u64, u64)>,
     #[serde(default)]
     pub indexed_at: String,
     #[serde(default)]

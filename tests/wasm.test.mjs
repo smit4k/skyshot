@@ -137,16 +137,18 @@ test('resolver leaves restricted assets and arbitrary URLs untouched', async () 
   const seen = [];
   const renderer = await loadSkyshot({ fonts: [], fetch: async (url, options) => {
     assert.equal(options.redirect, 'error');
-    seen.push(new URL(url));
+    const request = new URL(url);
+    seen.push(request);
+    if (request.pathname.endsWith('.getPostThreadV2')) return Response.json({ thread: [] });
     return Response.json({ thread: thread({
       ...demo, labels: [{val: 'porn'}], embed: external('https://example.com'),
     }) });
   }});
   const result = await renderer.resolve('https://bsky.app/profile/skyshot.example/post/3lsample');
-  assert.equal(seen.length, 1);
-  assert.equal(seen[0].hostname, 'public.api.bsky.app');
-  assert.equal(seen[0].pathname, '/xrpc/app.bsky.feed.getPostThread');
-  assert.equal(seen[0].searchParams.get('uri'), 'at://skyshot.example/app.bsky.feed.post/3lsample');
+  assert.deepEqual(seen.map(url => url.hostname), ['public.api.bsky.app', 'public.api.bsky.app']);
+  assert.equal(seen[0].pathname, '/xrpc/app.bsky.unspecced.getPostThreadV2');
+  assert.equal(seen[1].pathname, '/xrpc/app.bsky.feed.getPostThread');
+  assert.equal(seen[1].searchParams.get('uri'), 'at://skyshot.example/app.bsky.feed.post/3lsample');
   assert.equal(result.assets.size, 0);
   assert.deepEqual(renderer.render(result).warnings, []);
 });
@@ -172,7 +174,9 @@ test('browser downloads media four at a time with one verified repository lookup
     assert.equal(options.redirect, 'error');
     const request = new URL(raw);
     seen.push(request.hostname);
-    if (request.hostname === 'public.api.bsky.app') return Response.json({ thread: thread(post) });
+    if (request.hostname === 'public.api.bsky.app') return Response.json({ thread: [
+      { depth: 0, value: { $type: 'app.bsky.unspecced.defs#threadItemPost', post } },
+    ] });
     if (request.hostname === 'plc.directory') return Response.json({
       id: did,
       service: [

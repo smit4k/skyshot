@@ -161,10 +161,10 @@ function toThread(row, thread) {
   const ancestors = thread.filter(item => item.depth < 0).slice(-3);
   let parent;
   for (const item of [...ancestors, row]) {
-    const post = item.value.post;
+    const { post, opThreadPostIndex, opThreadPostCount } = item.value;
     const unavailable = item.value.$type.endsWith('Blocked') ? 'blockedPost' : 'notFoundPost';
     parent = post
-      ? { $type: 'app.bsky.feed.defs#threadViewPost', post, ...(parent && { parent }) }
+      ? { $type: 'app.bsky.feed.defs#threadViewPost', post, ...(parent && { parent }), opThreadPostIndex, opThreadPostCount }
       : { $type: `app.bsky.feed.defs#${unavailable}`, uri: item.uri, ...(parent && { parent }) };
   }
   return { thread: parent };

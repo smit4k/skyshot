@@ -1,36 +1,36 @@
 {
   "text": {
-    "content": 3,
-    "lines": 1,
+    "content": 0,
+    "lines": 0,
     "geometry": {
       "frame": 0,
       "body": 0,
       "image 1": 0
     },
-    "pixels": 11.5,
+    "pixels": 11.3,
     "warnings": []
   },
   "reply": {
-    "content": 22,
+    "content": 19,
     "lines": 3,
     "geometry": {
       "frame": 41,
       "body": 41,
       "image 1": 41
     },
-    "pixels": 26.85,
+    "pixels": 27.04,
     "warnings": []
   },
   "image": {
-    "content": 3,
-    "lines": 4,
+    "content": 0,
+    "lines": 3,
     "geometry": {
       "frame": 0,
       "body": 0,
       "image 1": 0,
       "image 2": 0
     },
-    "pixels": 7.01,
+    "pixels": 6.92,
     "warnings": []
   },
   "grid": {
@@ -63,15 +63,15 @@
     "warnings": []
   },
   "portrait-video": {
-    "content": 12,
-    "lines": 1,
+    "content": 9,
+    "lines": 0,
     "geometry": {
       "frame": 0,
       "body": 0,
       "image 1": 0,
       "image 2": 0
     },
-    "pixels": 27.9,
+    "pixels": 27.81,
     "warnings": []
   },
   "link-card": {

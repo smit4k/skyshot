@@ -29,6 +29,7 @@ pub(crate) struct Colors {
     pub(crate) link: u32,
     pub(crate) control: u32,
     pub(crate) follow: u32,
+    thread_badge: u32,
 }
 impl Colors {
     pub(crate) fn from_theme(theme: Theme) -> Self {
@@ -44,6 +45,11 @@ impl Colors {
             border,
             panel,
             link,
+            thread_badge: match theme {
+                Theme::Light => 0xeff2f6,
+                Theme::Dark => 0x19222e,
+                Theme::Dim => 0x222e3f,
+            },
             follow: match theme {
                 Theme::Light => 0x232e3e,
                 Theme::Dark => 0xdce2ea,
@@ -120,7 +126,7 @@ pub(crate) struct Layout<'a> {
     pub(crate) items: Vec<Item>,
     pub(crate) warnings: &'a mut Vec<Warning>,
     #[cfg(all(feature = "verify", target_arch = "wasm32"))]
-    pub(crate) post_body: Option<(usize, f32)>,
+    pub(crate) post_body: Option<crate::draw::PostBody>,
 }
 
 impl Layout<'_> {
@@ -317,10 +323,6 @@ impl Layout<'_> {
             y = self.notice("Content warning", x, y, w) + 8.0;
         }
         if !post.record.text.is_empty() {
-            #[cfg(all(feature = "verify", target_arch = "wasm32"))]
-            if !compact {
-                self.post_body = Some((self.items.len(), w));
-            }
             let spans = spans(&post.record, self.colors.link, self.warnings);
             let size = if compact { MEDIUM } else { LARGE };
             let size = if post.record.facets.is_empty() && emoji_only(&post.record.text) {
@@ -328,19 +330,39 @@ impl Layout<'_> {
             } else {
                 size
             };
-            y += self
-                .text_at(
-                    &spans,
-                    [x, y, w],
-                    TextStyle {
-                        size,
-                        spacing: (size * 1.3).round(),
-                        color: self.colors.text,
-                        weight: 400,
-                        lines: compact.then_some(10),
-                    },
-                )
-                .0;
+            let spacing = (size * 1.3).round();
+            let block = self.text.measure(
+                &spans,
+                w,
+                TextStyle {
+                    size,
+                    spacing,
+                    color: self.colors.text,
+                    weight: 400,
+                    lines: compact.then_some(10),
+                },
+            );
+            #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+            let item = self.items.len();
+            let last = post.thread_position.and_then(|_| block.last_line());
+            let mut height = block.height;
+            self.items.push(Item::Text { block, x, y });
+            let extra = post.thread_position.map_or(0.0, |number| {
+                self.thread_number(number, [x, y, w], last, height, spacing)
+            });
+            height += extra;
+            #[cfg(all(feature = "verify", target_arch = "wasm32"))]
+            if !compact {
+                self.post_body = Some(crate::draw::PostBody {
+                    item,
+                    width: w,
+                    height,
+                    number: post.thread_position.map(|number| (number, extra > 0.0)),
+                });
+            }
+            y += height;
+        } else if let Some(number) = post.thread_position {
+            y += self.thread_number(number, [x, y, w], None, 0.0, 17.0);
         }
         if !post.embed.is_null() {
             if visibility == Visibility::Show {
@@ -358,6 +380,56 @@ impl Layout<'_> {
             }
         }
         y
+    }
+
+    fn thread_number(
+        &mut self,
+        (index, count): (u64, u64),
+        [x, y, w]: [f32; 3],
+        last: Option<(f32, f32, bool)>,
+        height: f32,
+        spacing: f32,
+    ) -> f32 {
+        const PAD: f32 = 5.0;
+        const GAP: f32 = 4.0;
+        const BADGE_HEIGHT: f32 = 16.95;
+        let badge = self.text.measure(
+            &[(format!("{index}/{count}"), None)],
+            w - 2.0 * PAD,
+            TextStyle {
+                size: 11.3,
+                spacing: BADGE_HEIGHT,
+                color: self.colors.muted,
+                weight: 500,
+                lines: Some(1),
+            },
+        );
+        let width = badge.width + 2.0 * PAD;
+        let (x, y, extra) = match last {
+            Some((advance, baseline, rtl)) if advance + GAP + width <= w => {
+                let offset = advance + GAP;
+                let baseline_offset = badge.last_line().map_or(BADGE_HEIGHT, |(_, y, _)| y);
+                (
+                    x + if rtl { w - offset - width } else { offset },
+                    y + baseline - baseline_offset,
+                    0.0,
+                )
+            }
+            Some((_, _, true)) => (x + w - width, y + height, spacing),
+            _ => (x, y + height, spacing),
+        };
+        self.rect(
+            [x, y, width, BADGE_HEIGHT],
+            BADGE_HEIGHT / 2.0,
+            Some(self.colors.thread_badge),
+            None,
+        );
+        self.items.push(Item::Text {
+            block: badge,
+            x: x + PAD,
+            y,
+        });
+        extra
     }
 
     fn embed(

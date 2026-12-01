@@ -23,11 +23,10 @@ impl PostLookup {
 
     /// Build the public thread request by handle or DID. Use one parent for the default reply indicator.
     pub fn thread_url(&self, did: Option<&str>, ancestors: usize) -> Result<Url, RenderError> {
-        if did.is_some_and(|did| !valid_did(did)) || ancestors > 3 {
+        if ancestors > 3 {
             return Err(RenderError::Input("invalid DID or ancestor count"));
         }
-        let actor = did.unwrap_or(&self.actor);
-        let uri = format!("at://{actor}/app.bsky.feed.post/{}", self.rkey);
+        let uri = self.at_uri(did)?;
         Ok(request(
             "app.bsky.feed.getPostThread",
             &[
@@ -36,6 +35,27 @@ impl PostLookup {
                 ("parentHeight", &ancestors.max(1).to_string()),
             ],
         ))
+    }
+
+    /// Build the public request for thread positions and ancestors.
+    pub fn thread_v2_url(&self, did: Option<&str>) -> Result<Url, RenderError> {
+        Ok(request(
+            "app.bsky.unspecced.getPostThreadV2",
+            &[
+                ("anchor", &self.at_uri(did)?),
+                ("below", "0"),
+                ("above", "true"),
+                ("branchingFactor", "0"),
+            ],
+        ))
+    }
+
+    fn at_uri(&self, did: Option<&str>) -> Result<String, RenderError> {
+        if did.is_some_and(|did| !valid_did(did)) {
+            return Err(RenderError::Input("invalid DID or ancestor count"));
+        }
+        let actor = did.unwrap_or(&self.actor);
+        Ok(format!("at://{actor}/app.bsky.feed.post/{}", self.rkey))
     }
 }
 

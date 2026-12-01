@@ -178,8 +178,13 @@ export function bind(fonts, fetch, loadFont) {
       if (!Number.isInteger(ancestors) || ancestors < 0 || ancestors > 3) {
         throw new RangeError('ancestors must be an integer from 0 to 3');
       }
-      const post = await getThread(fetch, wasm.thread_url(input, undefined, ancestors));
-      const urls = mediaRequests(wasm.media_urls(JSON.stringify(post), JSON.stringify(options)));
+      const legacy = wasm.thread_url(input, undefined, ancestors);
+      const config = JSON.stringify(options);
+      const thread = post => ({ post, urls: mediaRequests(wasm.media_urls(JSON.stringify(post), config)) });
+      const { post, urls } = await getThread(fetch, wasm.thread_v2_url(input)).then(post => {
+        if (!Array.isArray(post.thread)) throw new Error('Unexpected thread response');
+        return thread(post);
+      }).catch(async () => thread(await getThread(fetch, legacy)));
       const resolved = { post, assets: new Map() };
       await Promise.all([fetchAssets(fetch, urls, resolved.assets), prepare(resolved)]);
       return resolved;

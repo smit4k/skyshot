@@ -12,7 +12,7 @@ cargo build --release --locked
 target/release/skyshot render 'https://bsky.app/profile/bsky.app/post/3n2ozugncr22j' -o post.png
 ```
 
-The CLI also accepts a post AT URI, a `PostView` or `getPostThread` JSON file, or JSON on stdin. JSON input renders offline. Use `--assets` with a JSON object mapping URLs to files relative to the manifest.
+The CLI also accepts a post AT URI, AppView `PostView`, `getPostThread` or `getPostThreadV2` JSON, or JSON on stdin. JSON input renders offline. Thread positions such as `3/3` appear when the input supplies them. Live resolution uses `getPostThreadV2` with a fallback to `getPostThread`. Use `--assets` with a JSON object mapping URLs to files relative to the manifest.
 
 ```sh
 target/release/skyshot render tests/fixtures/post.json \

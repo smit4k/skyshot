@@ -122,6 +122,11 @@ export async function checkPosts() {
         const actual = await readImage(new Blob([result.png], { type: 'image/png' }));
         const content = { reference: dom.text, actual: scene.text.map(item => joinBlock(item.block)).join('\n') };
         const lines = { reference: dom.body?.lines ?? [], actual: scene.body ? linesFor(scene.body.block) : [] };
+        if (scene.body?.number) {
+          const { text, wraps } = scene.body.number;
+          if (wraps || !lines.actual.length) lines.actual.push(text);
+          else lines.actual[lines.actual.length - 1] += text;
+        }
         rendered.push({
           id, url, reference, options, viewport, content, lines,
           contentEdits: edits(graphemes(content.reference), graphemes(content.actual)),

@@ -397,6 +397,13 @@ fn resolve(client: &Client, input: &str, ancestors: usize) -> Result<Vec<u8>> {
         })
         .transpose()?;
     let url = lookup.thread_url(did.as_deref(), ancestors)?;
+    if let Ok(bytes) = fetch(client, lookup.thread_v2_url(did.as_deref())?, MAX_JSON)
+        && std::str::from_utf8(&bytes)
+            .ok()
+            .is_some_and(|json| RenderInput::from_json(json).is_ok())
+    {
+        return Ok(bytes);
+    }
     let response = client.get(url).send()?;
     let status = response.status();
     let bytes = read_limit(response, MAX_JSON)?;

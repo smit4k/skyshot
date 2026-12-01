@@ -376,3 +376,35 @@ fn video_posters_map_to_the_first_party_cdn_without_following_redirects() {
         "https://video.cdn.bsky.app/hls/did%3Aplc%3Aexample/bafkrei-example/thumbnail.jpg";
     assert_eq!(trusted_media_url(original).unwrap().as_str(), expected);
 }
+
+#[test]
+fn op_thread_position_draws_a_badge_and_invalid_positions_are_ignored() {
+    let options = RenderOptions {
+        width: 390,
+        scale: 1,
+        ..RenderOptions::default()
+    };
+    let mut post = post();
+    post["record"]["text"] = json!("Short thread reply");
+    post["record"]["facets"] = json!([]);
+    post["record"]["reply"] = json!({});
+    let mut thread = json!({"thread": [
+        {"depth": 0, "value": {"$type": "app.bsky.unspecced.defs#threadItemPost", "post": post}},
+    ]});
+    let mut renderer = Renderer::new().unwrap();
+    let mut render = |thread: &Value| {
+        let input = RenderInput::from_json(&thread.to_string()).unwrap();
+        renderer.render(&input, options, &BTreeMap::new()).unwrap()
+    };
+    let plain = render(&thread);
+    thread["thread"][0]["value"]["opThreadPostIndex"] = json!(4);
+    thread["thread"][0]["value"]["opThreadPostCount"] = json!(3);
+    assert_eq!(plain.png, render(&thread).png);
+    thread["thread"][0]["value"]["opThreadPostIndex"] = json!(3);
+    let numbered = render(&thread);
+    assert_eq!(plain.height, numbered.height);
+    let png = image::load_from_memory(&numbered.png).unwrap().to_rgba8();
+    assert!(
+        (95..117).any(|y| (120..250).any(|x| png.get_pixel(x, y).0 == [0xef, 0xf2, 0xf6, 0xff]))
+    );
+}

@@ -143,7 +143,9 @@
           },
           "lists": []
         }
-      }
+      },
+      "opThreadPostIndex": 1,
+      "opThreadPostCount": 2
     }
   },
   "assets": {

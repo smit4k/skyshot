@@ -44,7 +44,9 @@
         "quoteCount": 0,
         "indexedAt": "2026-11-26T08:30:10.449Z",
         "labels": []
-      }
+      },
+      "opThreadPostIndex": 1,
+      "opThreadPostCount": 2
     }
   },
   "assets": {
