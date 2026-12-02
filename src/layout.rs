@@ -366,7 +366,7 @@ impl Layout<'_> {
             "app.bsky.embed.video#view" => {
                 let h = (w / aspect(embed).unwrap_or(1.0).clamp(0.5, 5.0)).min(w);
                 self.rect([x, y, w, h], 12.0, Some(0x232e3e), None);
-                self.image(as_url(embed, "thumbnail"), [x, y, w, h], 12.0, false);
+                self.image(as_url(embed, "thumbnail"), [x, y, w, h], [12.0; 2], false);
                 if !string(embed, "alt").is_empty() {
                     self.alt_badge(x + w - 27.0, y + 4.0);
                 }
@@ -404,7 +404,7 @@ impl Layout<'_> {
             let Some((meta, url)) = images.get(i) else {
                 return;
             };
-            self.media((!url.is_empty()).then_some(*url), frame, radius, cover);
+            self.media((!url.is_empty()).then_some(*url), frame, [radius; 2], cover);
             if !string(meta, "alt").is_empty() {
                 let [x, y, w, h] = frame;
                 self.alt_badge(x + w - 27.0, y + h - 22.0);
@@ -495,14 +495,14 @@ impl Layout<'_> {
             || uri.split('?').next().is_some_and(|s| s.ends_with(".gif"));
         if gif {
             let h = w * 0.65;
-            self.media(thumbnail, [x, y, w, h], 12.0, false);
+            self.media(thumbnail, [x, y, w, h], [12.0; 2], false);
             self.media_overlay(Icon::Gif, x, y, w, h);
             return y + h;
         }
         let mut cursor = y;
         if let Some(url) = thumbnail {
             let h = w / 1.91;
-            self.media(Some(url), [x, y, w, h], 12.0, true);
+            self.media(Some(url), [x, y, w, h], [12.0, 0.0], true);
             if matches!(
                 host.as_str(),
                 "youtube.com"
@@ -798,7 +798,7 @@ impl Layout<'_> {
             size * 0.56,
             self.colors.muted,
         );
-        self.image(url, [x, y, size, size], size / 2.0, true);
+        self.image(url, [x, y, size, size], [size / 2.0; 2], true);
     }
 
     fn author_name(&mut self, author: &Author, [x, y, w]: [f32; 3], size: f32) -> f32 {
@@ -885,7 +885,7 @@ impl Layout<'_> {
                 at,
                 Item::Box {
                     rect,
-                    radius: 8.0,
+                    radii: [8.0; 2],
                     fill: Some(self.colors.panel),
                     stroke: Some(self.colors.border),
                 },
@@ -894,18 +894,26 @@ impl Layout<'_> {
         y + h
     }
 
-    fn media(&mut self, url: Option<&str>, frame: [f32; 4], radius: f32, cover: bool) {
-        self.rect(frame, radius, Some(self.colors.panel), None);
-        self.image(url, frame, radius, cover);
+    fn media(&mut self, url: Option<&str>, frame: [f32; 4], radii: [f32; 2], cover: bool) {
+        let [x, y, w, h] = frame;
+        if let Some(rect) = Rect::from_xywh(x, y, w, h) {
+            self.items.push(Item::Box {
+                rect,
+                radii,
+                fill: Some(self.colors.panel),
+                stroke: None,
+            });
+            self.image(url, frame, radii, cover);
+        }
     }
 
-    fn image(&mut self, url: Option<&str>, [x, y, w, h]: [f32; 4], radius: f32, cover: bool) {
+    fn image(&mut self, url: Option<&str>, [x, y, w, h]: [f32; 4], radii: [f32; 2], cover: bool) {
         if let Some(url) = url
             && let Some(rect) = Rect::from_xywh(x, y, w, h)
         {
             self.items.push(Item::Image {
                 rect,
-                radius,
+                radii,
                 url: url.to_owned(),
                 cover,
                 blur: 0.0,
@@ -924,7 +932,7 @@ impl Layout<'_> {
         if let Some(rect) = Rect::from_xywh(x, y, w, h) {
             self.items.push(Item::Box {
                 rect,
-                radius,
+                radii: [radius; 2],
                 fill,
                 stroke,
             });

@@ -177,6 +177,43 @@ fn external_preview_draws_an_inset_divider_above_the_domain() {
 }
 
 #[test]
+fn external_preview_thumbnail_rounds_only_the_top_corners() {
+    let mut post = post();
+    post["embed"] = json!({
+        "$type": "app.bsky.embed.external#view",
+        "external": { "uri": "https://example.com/article", "title": "Example article", "thumb": PHOTO }
+    });
+    let input = RenderInput::from_json(&post.to_string()).unwrap();
+    let mut renderer = Renderer::new().unwrap();
+    let options = RenderOptions {
+        theme: Theme::Dark,
+        width: 390,
+        scale: 1,
+        ..RenderOptions::default()
+    };
+    let thumbnail = [0x12, 0x34, 0x56, 0xff];
+    let mut bytes = std::io::Cursor::new(Vec::new());
+    image::RgbaImage::from_pixel(2, 2, image::Rgba(thumbnail))
+        .write_to(&mut bytes, image::ImageFormat::Png)
+        .unwrap();
+    let assets = BTreeMap::from([(PHOTO.to_owned(), bytes.into_inner())]);
+    for (assets, fill) in [
+        (&assets, thumbnail),
+        (&BTreeMap::new(), [0x11, 0x18, 0x22, 0xff]),
+    ] {
+        let output = renderer.render(&input, options, assets).unwrap();
+        let png = image::load_from_memory(&output.png).unwrap().to_rgba8();
+        let rows = || (0..png.height()).filter(|&y| png.get_pixel(195, y).0 == fill);
+        let top = rows().next().unwrap();
+        let bottom = rows().next_back().unwrap();
+        for x in [18, 371] {
+            assert_eq!(png.get_pixel(x, top).0, [0, 0, 0, 0xff]);
+            assert_eq!(png.get_pixel(x, bottom).0, fill);
+        }
+    }
+}
+
+#[test]
 fn verification_badges_render_in_every_author_header() {
     let mut renderer = Renderer::new().unwrap();
     for context in ["selected", "quote", "ancestor"] {

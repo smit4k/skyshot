@@ -251,13 +251,13 @@ pub(crate) enum Item {
     },
     Box {
         rect: Rect,
-        radius: f32,
+        radii: [f32; 2],
         fill: Option<u32>,
         stroke: Option<u32>,
     },
     Image {
         rect: Rect,
-        radius: f32,
+        radii: [f32; 2],
         url: String,
         cover: bool,
         blur: f32,
@@ -294,23 +294,24 @@ fn paint_color(c: u32) -> Paint<'static> {
     paint
 }
 
-fn rounded(rect: Rect, radius: f32) -> Option<Path> {
+fn rounded(rect: Rect, radii: [f32; 2]) -> Option<Path> {
     let (x, y, r, b) = (rect.left(), rect.top(), rect.right(), rect.bottom());
-    let d = radius.min(rect.width() / 2.0).min(rect.height() / 2.0);
-    if d <= 0.0 {
+    let limit = rect.width().min(rect.height()) / 2.0;
+    let [top, bottom] = radii.map(|radius| radius.clamp(0.0, limit));
+    if top == 0.0 && bottom == 0.0 {
         return Some(PathBuilder::from_rect(rect));
     }
-    let k = d * 0.552_284_8;
+    let [kt, kb] = [top, bottom].map(|radius| radius * 0.552_284_8);
     let mut p = PathBuilder::new();
-    p.move_to(x + d, y);
-    p.line_to(r - d, y);
-    p.cubic_to(r - d + k, y, r, y + d - k, r, y + d);
-    p.line_to(r, b - d);
-    p.cubic_to(r, b - d + k, r - d + k, b, r - d, b);
-    p.line_to(x + d, b);
-    p.cubic_to(x + d - k, b, x, b - d + k, x, b - d);
-    p.line_to(x, y + d);
-    p.cubic_to(x, y + d - k, x + d - k, y, x + d, y);
+    p.move_to(x + top, y);
+    p.line_to(r - top, y);
+    p.cubic_to(r - top + kt, y, r, y + top - kt, r, y + top);
+    p.line_to(r, b - bottom);
+    p.cubic_to(r, b - bottom + kb, r - bottom + kb, b, r - bottom, b);
+    p.line_to(x + bottom, b);
+    p.cubic_to(x + bottom - kb, b, x, b - bottom + kb, x, b - bottom);
+    p.line_to(x, y + top);
+    p.cubic_to(x, y + top - kt, x + top - kt, y, x + top, y);
     p.close();
     p.finish()
 }
@@ -391,11 +392,11 @@ pub(crate) fn paint(
             }
             Item::Box {
                 rect,
-                radius,
+                radii,
                 fill,
                 stroke: outline,
             } => {
-                if let Some(path) = rounded(rect, radius) {
+                if let Some(path) = rounded(rect, radii) {
                     if let Some(color) = fill {
                         pix.fill_path(
                             &path,
@@ -421,7 +422,7 @@ pub(crate) fn paint(
             }
             Item::Image {
                 rect,
-                radius,
+                radii,
                 url,
                 cover,
                 blur,
@@ -437,7 +438,7 @@ pub(crate) fn paint(
                     let drawn = text.images.draw(
                         &mut pix,
                         rect,
-                        radius,
+                        radii,
                         scale,
                         bytes,
                         cover,
@@ -468,7 +469,7 @@ pub(crate) fn paint(
                 color,
                 alpha,
             } => {
-                if let Some(path) = rounded(rect, radius) {
+                if let Some(path) = rounded(rect, [radius; 2]) {
                     let mut paint = Paint::default();
                     paint.set_color_rgba8(
                         (color >> 16) as u8,
@@ -485,7 +486,7 @@ pub(crate) fn paint(
                 bytes,
             } => {
                 text.images
-                    .draw(&mut pix, rect, radius, scale, bytes, true, 0.0, false);
+                    .draw(&mut pix, rect, [radius; 2], scale, bytes, true, 0.0, false);
             }
         }
     }
@@ -575,7 +576,7 @@ fn decode_small_jpeg(bytes: &[u8], width: u32, height: u32) -> Option<image::Dyn
 struct TileSize {
     width: u32,
     height: u32,
-    radius: f32,
+    radii: [f32; 2],
     cover: bool,
     blur: f32,
     smooth: bool,
@@ -661,7 +662,7 @@ impl ImageCache {
         &mut self,
         dst: &mut Pixmap,
         rect: Rect,
-        radius: f32,
+        radii: [f32; 2],
         scale: f32,
         bytes: &[u8],
         cover: bool,
@@ -673,7 +674,7 @@ impl ImageCache {
         let size = TileSize {
             width: ((rect.right() * scale).round() as i32 - x).max(1) as u32,
             height: ((rect.bottom() * scale).round() as i32 - y).max(1) as u32,
-            radius: radius * scale,
+            radii: radii.map(|radius| radius * scale),
             cover,
             blur: blur * scale,
             smooth,
@@ -771,7 +772,7 @@ fn image_tile(raster: &image::RgbaImage, size: TileSize) -> Option<Pixmap> {
     let TileSize {
         width: dw,
         height: dh,
-        radius,
+        radii,
         cover,
         blur,
         smooth,
@@ -817,13 +818,14 @@ fn image_tile(raster: &image::RgbaImage, size: TileSize) -> Option<Pixmap> {
         let blurred = image::imageops::fast_blur(&raster, blur);
         tile = Pixmap::from_vec(blurred.into_raw(), tiny_skia::IntSize::from_wh(dw, dh)?)?;
     }
-    if radius > 0.0
+    if radii.iter().any(|&radius| radius > 0.0)
         && let Some(mut mask) = Mask::new(dw, dh)
         && let Some(rect) = Rect::from_xywh(0.0, 0.0, dw as f32, dh as f32)
-        && let Some(path) = rounded(rect, radius)
+        && let Some(path) = rounded(rect, radii)
     {
         mask.fill_path(&path, FillRule::Winding, true, Transform::identity());
-        let edge = radius.min(dw.min(dh) as f32 / 2.0).ceil() as usize;
+        let [top_edge, bottom_edge] =
+            radii.map(|radius| radius.min(dw.min(dh) as f32 / 2.0).ceil() as usize);
         // Only rows that touch a rounded corner can contain partial coverage.
         let width = dw as usize;
         for (y, row) in tile
@@ -833,7 +835,7 @@ fn image_tile(raster: &image::RgbaImage, size: TileSize) -> Option<Pixmap> {
             .chunks_exact_mut(width)
             .enumerate()
         {
-            if y < edge || y >= dh as usize - edge {
+            if y < top_edge || y >= dh as usize - bottom_edge {
                 for (pixel, &alpha) in row.iter_mut().zip(&mask.data()[y * width..][..width]) {
                     if alpha != 255 {
                         *pixel = pixel.map(|channel| {
@@ -863,7 +865,7 @@ mod tests {
         let size = TileSize {
             width: 4,
             height: 4,
-            radius: 0.0,
+            radii: [0.0; 2],
             cover: false,
             blur: 0.0,
             smooth: false,
@@ -895,7 +897,7 @@ mod tests {
         let size = TileSize {
             width: 20,
             height: 20,
-            radius: 5.0,
+            radii: [5.0; 2],
             cover: true,
             blur: 0.0,
             smooth: false,

@@ -930,7 +930,7 @@ fn media(
     {
         layout.items.push(Item::Image {
             rect,
-            radius,
+            radii: [radius; 2],
             url: url.to_owned(),
             cover: true,
             blur: if action == ModerationAction::Blur {
