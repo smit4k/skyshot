@@ -86,7 +86,7 @@ For smaller startup downloads, use `loadSkyshot({ lazy: true })`. `resolve()` au
 
 ## Website
 
-The single-page site is statically generated with Node, with no npm dependencies or server runtime. It uses the browser WebAssembly package in a web worker. Paste a public Bluesky post or profile link to preview and download its PNG. Choose a size preset or set the width in CSS pixels and the DPR (device pixel ratio). The default width of 600 at 2× produces a 1200-pixel-wide PNG. Changing the size or theme regenerates the preview.
+The single-page site is statically generated with Node, with no npm dependencies or server runtime. It uses the browser WebAssembly package in a web worker. Paste a public Bluesky post or profile link to preview and download its PNG. Open **Image size** to choose a preset or set the width in CSS pixels and the DPR (device pixel ratio). The default width of 600 at 2× produces a 1200-pixel-wide PNG. Changing the size or theme regenerates the preview.
 
 After building WebAssembly with the prerequisites above:
 

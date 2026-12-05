@@ -28,9 +28,11 @@ test('static build includes the page and the complete browser renderer', async (
     assert.equal(target, expected, pathname);
   }
   assert.deepEqual([...html.matchAll(/name="theme" value="(.*?)"/g)].map(match => match[1]), ['light', 'dim', 'dark']);
-  assert.match(html, /<option value="600:2" selected>/);
-  assert.match(html, /name="width" type="number" value="600" min="280" max="1000" step="1" required/);
-  assert.match(html, /<select name="scale">\s*<option value="1">1×<\/option>\s*<option value="2" selected>2×<\/option>\s*<option value="3">3×<\/option>/);
+  const size = html.match(/<details id="size-settings">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(size, 'Image size controls start collapsed');
+  assert.match(size, /<option value="600:2" selected>/);
+  assert.match(size, /name="width" type="number" value="600" min="280" max="1000" step="1" required/);
+  assert.match(size, /<select name="scale">\s*<option value="1">1×<\/option>\s*<option value="2" selected>2×<\/option>\s*<option value="3">3×<\/option>/);
   for (const path of ['style.css', 'app.mjs', 'render-worker.mjs', 'warmup/avatar.jpg', 'warmup/tiles.png', 'skyshot/media-fetch.mjs', 'skyshot/web.mjs', 'skyshot/shared.mjs', 'skyshot/generated/skyshot.js', ...fontNames.map(name => `skyshot/fonts/${name}`)]) {
     assert.ok((await readFile(new URL(`dist/${path}`, root))).length > 0, path);
   }

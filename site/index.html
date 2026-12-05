@@ -28,40 +28,44 @@
           <input id="bluesky-link" name="link" type="url" placeholder="https://bsky.app/profile/…" required maxlength="2048" autocomplete="off" spellcheck="false" aria-describedby="status">
           <button type="submit">Generate <span aria-hidden="true">→</span></button>
         </div>
-        <fieldset id="size">
-          <legend>Image size</legend>
-          <div class="size-options">
-            <label>Preset
-              <select name="preset">
-                <option value="320:2">320 px at 2×</option>
-                <option value="382:3">382 px at 3×</option>
-                <option value="390:2">390 px at 2×</option>
-                <option value="430:3">430 px at 3×</option>
-                <option value="594:3">594 px at 3×</option>
-                <option value="600:2" selected>600 px at 2×</option>
-                <option value="">Custom</option>
-              </select>
-            </label>
-            <label>Width (CSS px)
-              <input name="width" type="number" value="600" min="280" max="1000" step="1" required>
-            </label>
-            <label>DPR
-              <select name="scale">
-                <option value="1">1×</option>
-                <option value="2" selected>2×</option>
-                <option value="3">3×</option>
-              </select>
-            </label>
-          </div>
-        </fieldset>
-        <fieldset id="themes">
-          <legend>Image theme</legend>
-          <div class="theme-options">
-            <label class="theme-choice light"><input type="radio" name="theme" value="light" checked> Light</label>
-            <label class="theme-choice dim"><input type="radio" name="theme" value="dim"> Dim</label>
-            <label class="theme-choice dark"><input type="radio" name="theme" value="dark"> Dark</label>
-          </div>
-        </fieldset>
+        <div class="image-settings">
+          <fieldset id="themes">
+            <legend>Image theme</legend>
+            <div class="theme-options">
+              <label class="theme-choice light"><input type="radio" name="theme" value="light" checked> Light</label>
+              <label class="theme-choice dim"><input type="radio" name="theme" value="dim"> Dim</label>
+              <label class="theme-choice dark"><input type="radio" name="theme" value="dark"> Dark</label>
+            </div>
+          </fieldset>
+          <details id="size-settings">
+            <summary id="size-summary">Image size</summary>
+            <fieldset id="size" aria-labelledby="size-summary">
+              <div class="size-options">
+                <label>Preset
+                  <select name="preset">
+                    <option value="320:2">320 px at 2×</option>
+                    <option value="382:3">382 px at 3×</option>
+                    <option value="390:2">390 px at 2×</option>
+                    <option value="430:3">430 px at 3×</option>
+                    <option value="594:3">594 px at 3×</option>
+                    <option value="600:2" selected>600 px at 2×</option>
+                    <option value="">Custom</option>
+                  </select>
+                </label>
+                <label>Width (CSS px)
+                  <input name="width" type="number" value="600" min="280" max="1000" step="1" required>
+                </label>
+                <label>DPR
+                  <select name="scale">
+                    <option value="1">1×</option>
+                    <option value="2" selected>2×</option>
+                    <option value="3">3×</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+          </details>
+        </div>
       </form>
 
       <p id="status" role="status" aria-live="polite"></p>

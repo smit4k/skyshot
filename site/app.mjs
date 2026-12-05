@@ -2,6 +2,7 @@ const form = document.querySelector('form');
 const input = document.querySelector('#bluesky-link');
 const button = document.querySelector('button');
 const size = document.querySelector('#size');
+const sizeSettings = document.querySelector('#size-settings');
 const { preset, width, scale } = form.elements;
 const themes = document.querySelector('#themes');
 const status = document.querySelector('#status');
@@ -100,6 +101,7 @@ function refreshPreview() {
 }
 
 themes.addEventListener('change', refreshPreview);
+width.addEventListener('invalid', () => { sizeSettings.open = true; });
 size.addEventListener('change', ({ target }) => {
   if (target === preset) {
     if (!preset.value) {
