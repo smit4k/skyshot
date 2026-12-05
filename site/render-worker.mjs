@@ -33,21 +33,24 @@ ready.then(async skyshot => {
 
 let resolved;
 let currentLink;
+let currentProfileWidth;
 
-self.onmessage = async ({ data: { link, theme, kind = 'post' } }) => {
+self.onmessage = async ({ data: { link, kind, options } }) => {
   hasRequest = true;
   try {
     const skyshot = await ready;
-    if (link !== currentLink) {
+    const profileWidth = kind === 'profile' ? options.width : undefined;
+    if (link !== currentLink || profileWidth !== currentProfileWidth) {
       self.postMessage({ status: `Fetching ${kind}…` });
-      resolved = kind === 'profile' ? await skyshot.resolveProfile(link) : await skyshot.resolve(link);
+      resolved = kind === 'profile' ? await skyshot.resolveProfile(link, options) : await skyshot.resolve(link, options);
       currentLink = link;
+      currentProfileWidth = profileWidth;
     }
     self.postMessage({ status: 'Rendering image…' });
     const started = performance.now();
-    const result = kind === 'profile' ? skyshot.renderProfile(resolved, { theme }) : skyshot.render(resolved, { theme });
+    const result = kind === 'profile' ? skyshot.renderProfile(resolved, options) : skyshot.render(resolved, options);
     const renderMs = performance.now() - started;
-    self.postMessage({ ...result, renderMs, kind }, [result.png.buffer]);
+    self.postMessage({ ...result, renderMs, kind, cssWidth: options.width }, [result.png.buffer]);
   } catch (error) {
     self.postMessage({ error: `Could not render this ${kind}. ${error.message || 'Please try again.'}` });
   }

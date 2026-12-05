@@ -1,6 +1,8 @@
 const form = document.querySelector('form');
 const input = document.querySelector('#bluesky-link');
 const button = document.querySelector('button');
+const size = document.querySelector('#size');
+const { preset, width, scale } = form.elements;
 const themes = document.querySelector('#themes');
 const status = document.querySelector('#status');
 const output = document.querySelector('#output');
@@ -11,6 +13,7 @@ let imageUrl;
 
 function finish(error) {
   button.disabled = false;
+  size.disabled = false;
   themes.disabled = false;
   output.setAttribute('aria-busy', 'false');
   status.toggleAttribute('data-error', Boolean(error));
@@ -40,6 +43,7 @@ function startWorker() {
     preview.src = imageUrl;
     preview.width = data.width;
     preview.height = data.height;
+    preview.style.width = `${data.cssWidth}px`;
     preview.alt = `Rendered Bluesky ${data.kind}`;
     download.href = imageUrl;
     download.download = data.kind === 'profile' ? 'skyshot-profile.png' : 'skyshot.png';
@@ -72,13 +76,18 @@ form.addEventListener('submit', event => {
     return;
   }
   button.disabled = true;
+  size.disabled = true;
   themes.disabled = true;
   output.setAttribute('aria-busy', 'true');
   status.removeAttribute('data-error');
   status.textContent = 'Loading renderer…';
   try {
     if (!worker) startWorker();
-    worker.postMessage({ link, kind, theme: form.elements.theme.value });
+    worker.postMessage({ link, kind, options: {
+      theme: form.elements.theme.value,
+      width: width.valueAsNumber,
+      scale: Number(scale.value),
+    } });
   } catch {
     worker?.terminate();
     worker = undefined;
@@ -86,8 +95,23 @@ form.addEventListener('submit', event => {
   }
 });
 
-themes.addEventListener('change', () => {
+function refreshPreview() {
   if (imageUrl && !button.disabled) form.requestSubmit();
+}
+
+themes.addEventListener('change', refreshPreview);
+size.addEventListener('change', ({ target }) => {
+  if (target === preset) {
+    if (!preset.value) {
+      width.focus();
+      return;
+    }
+    [width.value, scale.value] = preset.value.split(':');
+  } else {
+    preset.value = `${width.valueAsNumber}:${scale.value}`;
+    if (preset.selectedIndex === -1) preset.value = '';
+  }
+  refreshPreview();
 });
 
 try {

@@ -28,6 +28,9 @@ test('static build includes the page and the complete browser renderer', async (
     assert.equal(target, expected, pathname);
   }
   assert.deepEqual([...html.matchAll(/name="theme" value="(.*?)"/g)].map(match => match[1]), ['light', 'dim', 'dark']);
+  assert.match(html, /<option value="600:2" selected>/);
+  assert.match(html, /name="width" type="number" value="600" min="280" max="1000" step="1" required/);
+  assert.match(html, /<select name="scale">\s*<option value="1">1×<\/option>\s*<option value="2" selected>2×<\/option>\s*<option value="3">3×<\/option>/);
   for (const path of ['style.css', 'app.mjs', 'render-worker.mjs', 'warmup/avatar.jpg', 'warmup/tiles.png', 'skyshot/media-fetch.mjs', 'skyshot/web.mjs', 'skyshot/shared.mjs', 'skyshot/generated/skyshot.js', ...fontNames.map(name => `skyshot/fonts/${name}`)]) {
     assert.ok((await readFile(new URL(`dist/${path}`, root))).length > 0, path);
   }
@@ -42,6 +45,7 @@ test('worker warms up silently and reports render time for the requested post on
     const result = { png: new Uint8Array([1]), width: 1, height: 1, warnings: [] };
     const messages = [];
     const warmups = [];
+    const renders = [];
     const sampleRequests = [];
     let now = 0;
     let fetches = 0;
@@ -78,6 +82,7 @@ test('worker warms up silently and reports render time for the requested post on
               return result;
             }
             assert.equal(input, post);
+            renders.push(options);
             now += options.theme === 'light' ? 2.75 : 5.75;
             return result;
           },
@@ -88,24 +93,27 @@ test('worker warms up silently and reports render time for the requested post on
     assert.deepEqual(warmups, ['text']);
     assert.deepEqual(sampleRequests, ['./warmup/avatar.jpg', './warmup/tiles.png']);
     assert.deepEqual(messages, []);
-    const render = theme => self.onmessage({ data: { link: 'https://bsky.app/profile/example/post/123', theme } });
-    if (scenario === 'early submission') await render('light');
+    const defaultSize = { theme: 'light', width: 600, scale: 2 };
+    const customSize = { theme: 'dark', width: 382, scale: 3 };
+    const render = options => self.onmessage({ data: { link: 'https://bsky.app/profile/example/post/123', kind: 'post', options } });
+    if (scenario === 'early submission') await render(defaultSize);
     const count = messages.length;
     finishSampleFetch();
     await new Promise(resolve => setImmediate(resolve));
     assert.deepEqual(warmups, scenario === 'samples ready' ? ['text', 'images'] : ['text']);
     assert.equal(messages.length, count);
-    if (scenario !== 'early submission') await render('light');
-    await render('dark');
-    assert.deepEqual(messages.filter(data => data.png).map(data => data.renderMs), [2.75, 5.75]);
+    if (scenario !== 'early submission') await render(defaultSize);
+    await render(customSize);
+    assert.deepEqual(renders, [defaultSize, customSize]);
+    assert.deepEqual(messages.filter(data => data.png).map(data => [data.renderMs, data.cssWidth]), [[2.75, 600], [5.75, 382]]);
     assert.equal(fetches, 1);
   });
 });
 
-test('worker routes profile links and reuses resolved assets across themes', async () => {
+test('worker resolves profile assets again only when the link or width changes', async () => {
   const source = await readFile(new URL('site/render-worker.mjs', root), 'utf8');
-  const seen = [];
-  const profile = {};
+  const resolutions = [];
+  const renders = [];
   const link = 'https://bsky.app/profile/nasso.dev';
   const result = () => ({ png: new Uint8Array(1), width: 1, height: 1, warnings: [] });
   const self = { postMessage(data) { if (data.png) assert.equal(data.kind, 'profile'); } };
@@ -113,13 +121,25 @@ test('worker routes profile links and reuses resolved assets across themes', asy
     self, performance, fetch: async () => { throw new Error('no warmup assets'); },
     loadSkyshot: async () => ({
       render: result,
-      resolveProfile: async url => { assert.equal(url, link); seen.push('resolve'); return profile; },
-      renderProfile: (input, options) => { assert.equal(input, profile); seen.push(options.theme); return result(); },
+      resolveProfile: async (url, options) => {
+        resolutions.push([url, options]);
+        return { url, width: options.width };
+      },
+      renderProfile: (profile, options) => {
+        assert.equal(profile.width, options.width);
+        renders.push([profile.url, options]);
+        return result();
+      },
     }),
   });
-  await self.onmessage({ data: { link, kind: 'profile', theme: 'light' } });
-  await self.onmessage({ data: { link, kind: 'profile', theme: 'dark' } });
-  assert.deepEqual(seen, ['resolve', 'light', 'dark']);
+  const defaultSize = { theme: 'light', width: 600, scale: 2 };
+  const alternateDpr = { theme: 'dark', width: 600, scale: 3 };
+  const narrow = { ...alternateDpr, width: 382 };
+  const differentLink = 'https://bsky.app/profile/bsky.app';
+  const requests = [[link, defaultSize], [link, alternateDpr], [link, narrow], [differentLink, narrow]];
+  for (const [link, options] of requests) await self.onmessage({ data: { link, kind: 'profile', options } });
+  assert.deepEqual(renders, requests);
+  assert.deepEqual(resolutions, [[link, defaultSize], [link, narrow], [differentLink, narrow]]);
 });
 
 test('browser media uses a verified first-party PDS and retains fetch safeguards', async t => {
