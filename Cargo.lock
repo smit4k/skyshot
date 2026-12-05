@@ -1385,6 +1385,7 @@ dependencies = [
  "terminal_size",
  "thiserror",
  "tiny-skia",
+ "unicode-bidi",
  "unicode-properties",
  "unicode-script",
  "unicode-segmentation",

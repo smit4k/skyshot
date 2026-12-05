@@ -15,6 +15,7 @@ use tiny_skia::{
     Color as Ink, FillRule, Mask, Paint, Path, PathBuilder, Pixmap, PremultipliedColorU8, Rect,
     Stroke, Transform,
 };
+use unicode_bidi::{BidiClass, bidi_class};
 use unicode_script::Script;
 
 use crate::{
@@ -26,6 +27,7 @@ pub(crate) struct TextEngine {
     fonts: FontSystem,
     glyphs: SwashCache,
     primary: String,
+    post_font: bool,
     profile_fonts: bool,
     images: ImageCache,
 }
@@ -109,13 +111,25 @@ impl TextEngine {
             ),
             glyphs: SwashCache::new(),
             primary,
+            post_font: false,
             profile_fonts: false,
             images: ImageCache::default(),
         })
     }
 
     pub fn measure(&mut self, spans: &[Span], width: f32, style: TextStyle) -> TextBlock {
-        self.measure_with_family(spans, width, style, None)
+        let family = if style.size == crate::layout::LARGE && style.weight == 400 {
+            if !self.post_font {
+                self.fonts
+                    .db_mut()
+                    .load_font_data(include_bytes!("../fonts/PostText.ttf").to_vec());
+                self.post_font = true;
+            }
+            Some("Skyshot Post Text")
+        } else {
+            None
+        };
+        self.measure_with_family(spans, width, style, family)
     }
 
     pub(crate) fn measure_profile(
@@ -164,6 +178,30 @@ impl TextEngine {
         if let Some(lines) = style.lines {
             buffer.set_ellipsize(Ellipsize::End(EllipsizeHeightLimit::Lines(lines)));
         }
+        let joined;
+        let spans = if spans.iter().any(|(text, _)| text.contains('/'))
+            && !spans.iter().any(|(text, _)| {
+                text.chars().any(|c| {
+                    !c.is_ascii()
+                        && matches!(
+                            bidi_class(c),
+                            BidiClass::R
+                                | BidiClass::AL
+                                | BidiClass::AN
+                                | BidiClass::RLE
+                                | BidiClass::RLO
+                                | BidiClass::RLI
+                        )
+                })
+            }) {
+            joined = spans
+                .iter()
+                .map(|(text, color)| (join_ascii_slashes(text), *color))
+                .collect::<Vec<_>>();
+            &joined
+        } else {
+            spans
+        };
         buffer.set_rich_text(
             spans.iter().map(|(text, color)| {
                 let attrs = attrs.clone();
@@ -194,6 +232,21 @@ impl TextEngine {
     }
 }
 
+fn join_ascii_slashes(text: &str) -> String {
+    let mut joined = String::with_capacity(text.len());
+    let mut start = 0;
+    // shortcut: tailor ASCII breaks in left-to-right text until the shaper allows custom breaks in bidi runs.
+    for end in text.match_indices('/').map(|(index, _)| index + 1) {
+        if text.as_bytes().get(end).is_some_and(u8::is_ascii_graphic) {
+            joined.push_str(&text[start..end]);
+            joined.push('\u{2060}');
+            start = end;
+        }
+    }
+    joined.push_str(&text[start..]);
+    joined
+}
+
 impl TextBlock {
     pub(crate) fn last_line(&self) -> Option<(f32, f32, bool)> {
         self.buffer
@@ -213,7 +266,7 @@ impl TextBlock {
                 let start = line.glyphs.iter().map(|g| g.start).min().unwrap_or(0);
                 let end = line.glyphs.iter().map(|g| g.end).max().unwrap_or(0);
                 serde_json::json!({
-                    "text": line.text.get(start..end).unwrap_or_default(),
+                    "text": line.text.get(start..end).unwrap_or_default().replace('\u{2060}', ""),
                     "width": line.line_w,
                     "rtl": line.rtl,
                 })

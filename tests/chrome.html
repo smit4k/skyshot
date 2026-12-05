@@ -8,6 +8,8 @@
   .oracle-card { box-sizing: border-box; padding: 16px; }
   .header { height: 42px; margin-bottom: 12px; }
   .body { font-size: 16.9px; line-height: 22px; }
+  .body a { word-break: break-word; }
+  .body.emoji-only { font-size: 31.265px; line-height: 41px; }
   .timestamp { margin-top: 12px; font-size: 13.1px; line-height: 17px; }
   .stats { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; margin-top: 12px; border-top: 1px solid; padding: 8px 0 14px; font-size: 15px; line-height: 20px; }
   .stat { white-space: nowrap; }
@@ -21,9 +23,36 @@
 import init, { Renderer } from '/target/chrome/skyshot.js';
 import { fontNames } from '/packages/skyshot/shared.mjs';
 import { loadSkyshot } from '/packages/skyshot/web.mjs';
-import { cases, widths, sizes } from './chrome-cases.mjs';
+import { cardCases, cases, widths, sizes } from './chrome-cases.mjs';
 import { checkAuthors } from './chrome-authors.mjs';
 import { checkProfiles } from './chrome-profiles.mjs';
+
+function chromeLines(element, lineHeight) {
+  const lines = [];
+  const range = document.createRange();
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  let firstCenter;
+  for (let node; (node = walker.nextNode());) {
+    let offset = 0;
+    for (const char of node.data) {
+      range.setStart(node, offset);
+      range.setEnd(node, offset + char.length);
+      const rect = range.getBoundingClientRect();
+      const center = (rect.top + rect.bottom) / 2;
+      firstCenter ??= center;
+      const key = Math.round((center - firstCenter) / lineHeight);
+      let line = lines.find(line => line.key === key);
+      if (!line) lines.push(line = { key, text: '', left: Infinity, right: -Infinity });
+      line.text += char;
+      if (char.trim()) {
+        line.left = Math.min(line.left, rect.left);
+        line.right = Math.max(line.right, rect.right);
+      }
+      offset += char.length;
+    }
+  }
+  return lines;
+}
 
 try {
   const demo = await (await fetch('./fixtures/post.json')).json();
@@ -63,32 +92,13 @@ try {
   let layouts = 0;
   for (const [id, text] of cases.entries()) {
     sample.textContent = text;
-    const node = sample.firstChild;
     for (const size of sizes) for (const strong of [false, true]) for (const width of widths) {
+      const lineHeight = Math.round(size * 1.3);
       sample.style.width = `${width}px`;
       sample.style.fontSize = `${size}px`;
-      sample.style.lineHeight = `${Math.round(size * 1.3)}px`;
+      sample.style.lineHeight = `${lineHeight}px`;
       sample.style.fontWeight = strong ? '600' : '400';
-      const lines = [];
-      const range = document.createRange();
-      let offset = 0;
-      let firstCenter;
-      for (const char of text) {
-        range.setStart(node, offset);
-        range.setEnd(node, offset + char.length);
-        const rect = range.getBoundingClientRect();
-        const center = (rect.top + rect.bottom) / 2;
-        firstCenter ??= center;
-        const key = Math.round((center - firstCenter) / Math.round(size * 1.3));
-        let line = lines.find(line => line.key === key);
-        if (!line) lines.push(line = { key, text: '', left: Infinity, right: -Infinity });
-        line.text += char;
-        if (char.trim()) {
-          line.left = Math.min(line.left, rect.left);
-          line.right = Math.max(line.right, rect.right);
-        }
-        offset += char.length;
-      }
+      const lines = chromeLines(sample, lineHeight);
       const actual = renderer.text_layout(text, width, size, strong);
       // Range includes hanging spaces and newline ink differently; compare visible line text.
       const chrome = lines.map(line => line.text.trimEnd());
@@ -103,33 +113,45 @@ try {
     }
   }
   const cardMismatches = [];
+  const cardLineMismatches = [];
+  const cardContentIssues = [];
   let cards = 0;
-  for (const [i, id] of [0, 1, 5, 10, 16, 18, 20, 28].entries()) {
-    const post = { ...plain, record: { ...plain.record, text: cases[id] } };
-    if (i % 2 === 0) for (const key of ['replyCount', 'repostCount', 'quoteCount', 'likeCount', 'bookmarkCount']) delete post[key];
+  let cardLineChecks = 0;
+  for (const { id, text, visibleParts = [text], facets = [], emojiOnly, stats = [], counts, viewer } of cardCases) {
+    const post = { ...plain, viewer, record: { ...plain.record, text, facets } };
+    if (!stats.length) for (const key of ['replyCount', 'repostCount', 'quoteCount', 'likeCount', 'bookmarkCount']) delete post[key];
+    Object.assign(post, counts);
     for (const width of [280, 390, 600, 1000]) for (const theme of ['light', 'dim', 'dark']) for (const scale of [1, 2]) {
       const card = document.createElement('article');
       card.className = 'oracle-card';
       card.style.width = `${width}px`;
       card.style.fontFamily = sample.style.fontFamily;
       const body = document.createElement('div');
-      body.className = 'body';
+      body.className = emojiOnly ? 'body emoji-only' : 'body';
       body.dir = 'auto';
-      body.textContent = post.record.text;
+      for (const part of visibleParts) {
+        if (typeof part === 'string') body.append(part);
+        else {
+          const link = document.createElement('a');
+          link.href = '#';
+          link.textContent = part.link;
+          body.append(link);
+        }
+      }
       card.innerHTML = '<div class="header"></div>';
       card.append(body);
       const timestamp = document.createElement('div');
       timestamp.className = 'timestamp';
       timestamp.textContent = '12:30 PM · Mar 4, 2025';
       card.append(timestamp);
-      if (i % 2) {
-        const stats = document.createElement('div');
-        stats.className = 'stats';
-        stats.innerHTML = ['123 reposts', '3 quotes', '3.4K likes', '12 saves'].map(value => {
+      if (stats.length) {
+        const statsRow = document.createElement('div');
+        statsRow.className = 'stats';
+        statsRow.innerHTML = stats.map(value => {
           const [number, label] = value.split(' ');
           return `<span class="stat"><b>${number}</b>${label}</span>`;
         }).join('');
-        card.append(stats);
+        card.append(statsRow);
       }
       const controls = document.createElement('div');
       controls.className = 'controls';
@@ -146,6 +168,21 @@ try {
       result.free();
       const key = `${id}/${width}/${theme}/${scale}`;
       if (JSON.stringify(actual) !== JSON.stringify(reference)) cardMismatches.push({ key, chrome: reference, skyshot: actual });
+      if (width === 280 && [1, 24, 'facets'].includes(id)) {
+        const chrome = chromeLines(body, 22).map(line => line.text.trimEnd());
+        const skyshot = actualBody?.block.lines.map(line => line.text.trimEnd());
+        if (JSON.stringify(chrome) !== JSON.stringify(skyshot)) cardLineMismatches.push({ key, chrome, skyshot });
+        cardLineChecks++;
+      }
+      if (facets.length) {
+        const bodyText = actualBody?.block.lines.map(line => line.text).join('');
+        if (bodyText?.replace(/\s/gu, '') !== body.textContent.replace(/\s/gu, '')) cardContentIssues.push({ key, expected: body.textContent, actual: bodyText });
+      }
+      if (counts || stats.length) {
+        const labels = layout.text.map(item => item.block.lines[0]?.text ?? '');
+        const actualStats = labels.flatMap((label, i) => /^(repost|quote|like|save)s?$/.test(label) ? [`${labels[i - 1]} ${label}`] : []);
+        if (JSON.stringify(actualStats) !== JSON.stringify(stats)) cardContentIssues.push({ key, expected: stats, actual: actualStats });
+      }
       card.remove();
       cards++;
     }
@@ -153,6 +190,6 @@ try {
   const authors = await checkAuthors(renderer, plain, sample.style.fontFamily);
   const profiles = await checkProfiles(renderer);
   renderer.free();
-  globalThis.done({ userAgent: navigator.userAgent, browserPerformance, layouts, mismatches, widthErrors, cards, cardMismatches, authors, profiles });
+  globalThis.done({ userAgent: navigator.userAgent, browserPerformance, layouts, mismatches, widthErrors, cards, cardMismatches, cardLineChecks, cardLineMismatches, cardContentIssues, authors, profiles });
 } catch (error) { globalThis.fail(String(error.stack ?? error)); }
 </script>

@@ -17,7 +17,7 @@ const PAD: f32 = 16.0;
 const AVATAR: f32 = 42.0;
 const SMALL: f32 = 13.1;
 const MEDIUM: f32 = 15.0;
-const LARGE: f32 = 16.9;
+pub(crate) const LARGE: f32 = 16.9;
 
 #[derive(Clone, Copy)]
 pub(crate) struct Colors {

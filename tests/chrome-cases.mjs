@@ -45,3 +45,31 @@ export const cases = [
   'Math: ∑ ∞ ∫ √ ≠ ≤ ≥ × ÷ → ← ↔ ∀ ∃ ∈ ℝ',
   'Emoji punctuation: (👩‍💻), [🦋]! © 2026 ™ registered ®',
 ];
+
+const demoStats = ['123 reposts', '3 quotes', '3.4K likes', '12 saves'];
+const withDemoStats = new Set([1, 10, 18, 28]);
+const richText = '🦋 See https://example.org/articles/one, @alice.bsky.social and #Skyshot.';
+const encoder = new TextEncoder();
+const facet = (text, feature) => {
+  const start = richText.indexOf(text);
+  const byteStart = encoder.encode(richText.slice(0, start)).length;
+  return { index: { byteStart, byteEnd: byteStart + encoder.encode(text).length }, features: [feature] };
+};
+
+export const cardCases = [
+  ...cases.map((text, id) => ({ id, text, emojiOnly: id === 29, ...(withDemoStats.has(id) ? { stats: demoStats } : {}) })),
+  {
+    id: 'facets',
+    text: richText,
+    visibleParts: ['🦋 See ', { link: 'example.org/articles/one' }, ', ', { link: '@alice.bsky.social' }, ' and ', { link: '#Skyshot' }, '.'],
+    facets: [
+      facet('https://example.org/articles/one', { $type: 'app.bsky.richtext.facet#link', uri: 'https://example.org/articles/one' }),
+      facet('@alice.bsky.social', { $type: 'app.bsky.richtext.facet#mention', did: 'did:plc:alice' }),
+      facet('#Skyshot', { $type: 'app.bsky.richtext.facet#tag', tag: 'Skyshot' }),
+    ],
+  },
+  { id: 'zero-stats', text: 'A post with counters set to zero.', counts: { replyCount: 0, repostCount: 0, quoteCount: 0, likeCount: 0, bookmarkCount: 0 } },
+  { id: 'singular-stats', text: 'One of each kind of engagement.', counts: { replyCount: 1, repostCount: 1, quoteCount: 1, likeCount: 1, bookmarkCount: 1 }, stats: ['1 repost', '1 quote', '1 like', '1 save'] },
+  { id: 'wrapped-stats', text: 'Engagement counts large enough to wrap.', counts: { replyCount: 999, repostCount: 999_000, quoteCount: 999_000, likeCount: 999_000, bookmarkCount: 999_000 }, stats: ['999K reposts', '999K quotes', '999K likes', '999K saves'] },
+  { id: 'quotes-disabled', text: 'Quotes are disabled by the author.', counts: { replyCount: 1, repostCount: 1, quoteCount: 3, likeCount: 1, bookmarkCount: 1 }, viewer: { embeddingDisabled: true }, stats: ['1 repost', '1 like', '1 save'] },
+];
