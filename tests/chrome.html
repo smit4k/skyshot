@@ -3,7 +3,8 @@
 <title>Skyshot Chrome layout oracle</title>
 <style>
   @font-face { font-family: Inter; src: url('/fonts/InterVariable.ttf'); font-weight: 100 900; }
-  #sample, .oracle-card { font-feature-settings: 'calt' 0; font-synthesis-weight: none; }
+  /* Keep CJK punctuation at its font advance, as in the renderer. */
+  #sample, .oracle-card { font-feature-settings: 'calt' 0; font-synthesis-weight: none; text-spacing-trim: space-all; }
   #sample, .body { white-space: pre-wrap; word-break: break-word; }
   .oracle-card { box-sizing: border-box; padding: 16px; }
   .header { height: 42px; margin-bottom: 12px; }
@@ -73,7 +74,7 @@ try {
   const warm = renderTimes.slice(8).sort((a, b) => a - b);
   const browserPerformance = { lazyLoadMs, firstRenderMs, warmMedianMs: warm[15], fallbackRequests: fallbackRequests() };
   const families = ['Noto Color Emoji', 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans Hebrew', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols 2', 'Noto Sans Thai'];
-  const ranges = [null, null, 'U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF', 'U+0900-097F', 'U+0590-05FF,U+FB1D-FB4F', 'U+3040-30FF,U+31F0-31FF', 'U+1100-11FF,U+3130-318F,U+AC00-D7AF', 'U+3400-4DBF,U+4E00-9FFF,U+20000-323AF', null, 'U+0E00-0E7F'];
+  const ranges = [null, null, 'U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF', 'U+0900-097F', 'U+0590-05FF,U+FB1D-FB4F', 'U+3040-30FF,U+31F0-31FF', 'U+1100-11FF,U+3130-318F,U+AC00-D7AF', 'U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF,U+20000-323AF', null, 'U+0E00-0E7F'];
   await init();
   const bytes = await Promise.all(fontNames.map(async (name, i) => {
     const response = await fetch(`/packages/skyshot/fonts/${name}`);
