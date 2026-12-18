@@ -151,11 +151,11 @@ test('resolver leaves restricted assets and arbitrary URLs untouched', async () 
   assert.deepEqual(renderer.render(result).warnings, []);
 });
 
-test('browser downloads media four at a time with one verified repository lookup', { timeout: 2000 }, async () => {
+test('browser downloads AppView blobs four at a time', { timeout: 2000 }, async () => {
   await loadSkyshot({ fonts: [] });
   const did = 'did:plc:z72i7hdynmk6r22z27h6tvur';
   const cid = 'bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka';
-  const url = `https://cdn.bsky.app/img/avatar/plain/${did}/${cid}@jpeg`;
+  const url = `https://cdn.bsky.app/img/avatar/plain/${did}/${cid}`;
   const thumbs = ['a', 'b', 'c', 'd'].map(suffix => `https://cdn.bsky.app/img/feed_thumbnail/plain/${did}/${cid}${suffix}@jpeg`);
   const post = {
     ...demo, author: { ...demo.author, did, avatar: url },
@@ -169,34 +169,32 @@ test('browser downloads media four at a time with one verified repository lookup
   const mediaReady = new Promise(resolve => { releaseMedia = resolve; });
   const fetch = async (raw, options) => {
     assert.equal(options.credentials, 'omit');
-    assert.equal(options.redirect, 'error');
     const request = new URL(raw);
-    seen.push(request.hostname);
-    if (request.hostname === 'public.api.bsky.app') return Response.json({ thread: thread(post) });
-    if (request.hostname === 'plc.directory') return Response.json({
-      id: did,
-      service: [
-        { id: '#atproto_pds', type: 'AtprotoPersonalDataServer', serviceEndpoint: 'https://puffball.us-east.host.bsky.network' },
-      ],
-    });
-    assert.equal(request.hostname, 'puffball.us-east.host.bsky.network');
-    assert.equal(request.pathname, '/xrpc/com.atproto.sync.getBlob');
-    assert.equal(request.searchParams.get('did'), did);
-    blobs.push(request.searchParams.get('cid'));
+    assert.equal(request.origin, 'https://public.api.bsky.app');
+    seen.push(request.pathname);
+    if (request.pathname.endsWith('.getPostThread')) {
+      assert.equal(options.redirect, 'error');
+      return Response.json({ thread: thread(post) });
+    }
+    assert.equal(options.redirect, 'follow');
+    assert.match(request.pathname, new RegExp(`^/blob/${did}/${cid}[a-d]?$`));
+    const blob = request.pathname.split('/').at(-1);
+    blobs.push(blob);
     if (blobs.length === 4) firstBatchStarted();
     await mediaReady;
-    if (request.searchParams.get('cid') === `${cid}b`) {
+    if (blob === `${cid}b`) {
       return new Response(tile, { headers: { 'content-length': String(8 * 1024 * 1024 + 1) } });
     }
     return new Response(tile);
   };
   const renderer = bind([], createMediaFetch(fetch));
   const pending = renderer.resolve(`at://${did}/app.bsky.feed.post/3lsample`);
-  await firstBatch;
+  await Promise.race([firstBatch, pending.then(() => assert.fail('No full media batch started'))]);
   assert.deepEqual(blobs, [cid, `${cid}a`, `${cid}b`, `${cid}c`]);
   releaseMedia();
   const resolved = await pending;
-  assert.deepEqual(seen, ['public.api.bsky.app', 'plc.directory', ...Array(5).fill('puffball.us-east.host.bsky.network')]);
+  assert.deepEqual(seen, ['/xrpc/app.bsky.feed.getPostThread',
+    ...['', 'a', 'b', 'c', 'd'].map(suffix => `/blob/${did}/${cid}${suffix}`)]);
   assert.deepEqual([...resolved.assets.keys()], [url, thumbs[0], thumbs[2], thumbs[3]]);
   assert.deepEqual(Buffer.from(resolved.assets.get(url)), tile);
   assert.deepEqual(renderer.render(resolved).warnings, [{ code: 'missingAsset', detail: thumbs[1] }]);
