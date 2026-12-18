@@ -12,15 +12,20 @@
       }
     </script>
     <link rel="icon" href="data:,">
+    <link rel="preload" href="./fonts/source-serif-4-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./style.css">
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
     <main>
       <header>
-        <h1>Skyshot</h1>
-        <p>Turn <a href="https://bsky.app">Bluesky</a> posts and profiles into PNGs.</p>
+        <div class="identity">
+          <h1>Skyshot</h1>
+          <p class="tagline">Bluesky posts and profiles to PNG</p>
+        </div>
+        <a class="mark" href="https://smitp.cc/" aria-label="smitp.cc">λ</a>
       </header>
+      <p class="intro">Paste a <a href="https://bsky.app">Bluesky</a> link to render it as an image, right in your browser.</p>
 
       <form>
         <label for="bluesky-link">Post or profile link</label>
@@ -77,7 +82,7 @@
           <img id="preview" alt="Rendered Bluesky image" hidden>
           <figcaption>
             <a id="download" download="skyshot.png" hidden>Download PNG <span aria-hidden="true">↓</span></a>
-            <span><a href="https://github.com/smit4k/skyshot">Source</a> · <a href="https://smitp.cc/">smitp.cc/</a></span>
+            <span class="credits"><a href="https://github.com/smit4k/skyshot">Source</a> <span aria-hidden="true">·</span> <a href="https://smitp.cc/">smitp.cc</a></span>
           </figcaption>
         </figure>
       </div>
